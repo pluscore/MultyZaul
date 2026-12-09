@@ -1,0 +1,1525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#10152d">
+<link rel="icon" href="./favicon.ico" sizes="32x32">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MultyZaul">
+<meta name="application-name" content="MultyZaul">
+<title>MultyZaul™ — Connect with everyone</title>
+<style>
+/* ---------- Themes: Default / Light / Dark ---------- */
+:root,body[data-theme="default"]{--bg:#0b1020;--panel:#141c35;--panel2:#1b2746;--line:#29385f;--text:#f4f6ff;--muted:#aab5d2;--card1:#151e39;--card2:#11182d;--input:#0b1329;--header:#0b1020ed;--soft:#0d152b;--glow:#17234a;--notice-bg:#17264b;--notice-line:#34518d;--notice-text:#dce8ff;--shadow:#0003}
+body[data-theme="dark"]{--bg:#08080a;--panel:#131316;--panel2:#1c1c21;--line:#2c2c33;--text:#f2f2f4;--muted:#9a9aa6;--card1:#151518;--card2:#111113;--input:#0c0c0e;--header:#08080aee;--soft:#0f0f12;--glow:#141419;--notice-bg:#1a1a22;--notice-line:#34343f;--notice-text:#e6e6ee;--shadow:#0005}
+body[data-theme="light"]{--bg:#f3f5fa;--panel:#ffffff;--panel2:#eef1f7;--line:#d8deea;--text:#141a2b;--muted:#5d6880;--card1:#ffffff;--card2:#fbfcfe;--input:#f7f9fc;--header:#ffffffee;--soft:#f1f4f9;--glow:#dfe7ff;--notice-bg:#e9f0ff;--notice-line:#b9cdf5;--notice-text:#1d3566;--shadow:#1a254012}
+:root{--blue:#3985ff;--purple:#984dff;--danger:#ff637d;--profile-bg:#3985ff}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 20% 0%,var(--glow) 0,transparent 38%),var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh;transition:background-color .2s,color .2s}
+a{color:#6ea8ff}
+button,input,textarea{font:inherit}
+button{cursor:pointer;border:0;border-radius:12px;padding:10px 14px;color:white;background:linear-gradient(110deg,var(--blue),var(--purple));font-weight:650;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+button.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--text)}
+button.danger{background:#64283c}
+button:disabled{opacity:.5;cursor:not-allowed}
+button.icon-btn{padding:8px;border-radius:10px}
+.link-btn{background:none;color:var(--muted);text-decoration:underline;padding:6px;font-weight:500}
+.ic{width:16px;height:16px;flex:none;vertical-align:-3px}
+.ic.fill{fill:currentColor}
+header{position:sticky;top:0;z-index:10;background:var(--header);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand-wrap{display:flex;align-items:center;gap:9px}
+.brand-wrap img{width:34px;height:34px;display:block;border-radius:9px}
+.brand{font-size:24px;font-weight:900;letter-spacing:-1px;background:linear-gradient(90deg,#55a2ff,#bd79ff);color:transparent;-webkit-background-clip:text;background-clip:text}
+.wrap{max-width:1150px;margin:auto;padding:16px}
+.top-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+nav{display:flex;gap:7px;overflow-x:auto;padding:10px 0 14px;scrollbar-width:thin}
+nav button{white-space:nowrap;background:var(--panel);border:1px solid var(--line);color:var(--muted)}
+nav button.active{background:linear-gradient(110deg,#2366ca,#713ac4);color:white;border-color:transparent}
+body.guest .acct-only{display:none!important}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px}
+.card{background:linear-gradient(145deg,var(--card1),var(--card2));border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 10px 30px var(--shadow)}
+h1,h2,h3{margin:0 0 12px}h1{font-size:25px}h2{font-size:19px}
+.muted{color:var(--muted)}.small{font-size:12px;color:var(--muted)}
+input,textarea{width:100%;background:var(--input);border:1px solid var(--line);border-radius:11px;padding:11px;color:var(--text);outline:none}
+input:focus,textarea:focus{border-color:var(--blue)}
+input[type=checkbox]{width:auto}
+textarea{resize:vertical;min-height:90px}
+.field{margin:12px 0}.field>label{display:block;font-weight:650;margin-bottom:6px}
+.row{display:flex;gap:10px;align-items:center}.row>*{min-width:0}.row.wrap{flex-wrap:wrap}.row.top{align-items:flex-start}
+.between{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.hidden{display:none!important}
+.pill{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:999px;padding:5px 9px;color:var(--muted);font-size:12px}
+.list-item{padding:11px 0;border-bottom:1px solid var(--line)}.list-item:last-child{border:0}
+.comment{background:var(--soft);border-radius:10px;padding:9px;margin:7px 0}
+.notice{padding:12px;border-radius:12px;background:var(--notice-bg);border:1px solid var(--notice-line);color:var(--notice-text);margin-bottom:12px}
+.error{color:#ff7d92}.success{color:#3fcf86}
+#status{font-size:12px;color:var(--muted)}
+.file-label{display:inline-flex;align-items:center;gap:6px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px 12px;cursor:pointer;font-size:13px;font-weight:600;color:var(--text)}
+.file-label input{display:none}
+.name-link,[data-profile]{cursor:pointer}
+.name-link:hover{text-decoration:underline}
+
+/* ---------- Avatars & frames ---------- */
+.avatar{width:42px;height:42px;border-radius:50%;object-fit:cover;background:linear-gradient(135deg,var(--blue),var(--purple));display:grid;place-items:center;font-weight:800;color:#fff;flex:none}
+.avatar.sm{width:30px;height:30px;font-size:12px}
+.avatar.md{width:62px;height:62px;font-size:22px}
+.avatar.big{width:86px;height:86px;font-size:28px}
+.avatar-3d{background:radial-gradient(circle at 50% 30%,#4a6bb0,#24335e 75%)}
+body[data-theme="light"] .avatar-3d{background:radial-gradient(circle at 50% 30%,#cfe0ff,#8fa9e0 80%)}
+.pfp{position:relative;display:inline-grid;place-items:center;border-radius:50%;flex:none;isolation:isolate}
+.pfp.framed{padding:3px}
+.pfp.framed::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--f);z-index:-1}
+.pfp.framed.anim::before{animation:spin 3.5s linear infinite}
+.pfp.framed>.avatar{box-shadow:0 0 0 2px var(--panel)}
+.pfp-link:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.banner{height:130px;border-radius:14px;background:linear-gradient(110deg,#2464bb,#703bb0);background-size:cover;background-position:center;margin-bottom:-40px}
+.profile-head{padding:0 10px;align-items:flex-end}
+.profile-head .pfp:not(.framed)>.avatar,.profile-head .pfp.framed{box-shadow:0 0 0 4px var(--panel)}
+.profile-box{border-radius:14px;padding:10px;background:color-mix(in srgb,var(--profile-bg) 10%,transparent);border:1px solid color-mix(in srgb,var(--profile-bg) 55%,transparent)}
+
+/* ---------- Posts ---------- */
+.post{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5;margin:14px 0 4px}
+.post-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.post-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+.post-actions button{font-size:12px;padding:7px 10px}
+.post-actions .liked{color:#ff5c7a}
+.repost{border-left:3px solid var(--purple);padding-left:10px;margin-top:10px}
+.tag{color:#6ea8ff;cursor:pointer}
+.media-grid{display:grid;gap:4px;margin-top:10px;border-radius:14px;overflow:hidden}
+.media-grid.n1{grid-template-columns:1fr}.media-grid.n2,.media-grid.n4{grid-template-columns:1fr 1fr}.media-grid.n3{grid-template-columns:2fr 1fr}
+.media-grid.n3 img:first-child{grid-row:span 2;aspect-ratio:auto}
+.media-grid img{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in;max-height:480px}
+.media-grid:not(.n1) img{aspect-ratio:1}
+.video-wrap{margin-top:10px;border-radius:14px;overflow:hidden;background:#000}
+.video-wrap iframe{width:100%;aspect-ratio:16/9;border:0;display:block}
+.video-wrap video{width:100%;max-height:480px;display:block}
+.poll{margin-top:12px;display:grid;gap:7px}
+.poll-opt{position:relative;overflow:hidden;justify-content:space-between;background:var(--panel2);border:1px solid var(--line);color:var(--text);font-weight:600;text-align:left}
+.poll-fill{position:absolute;inset:0 auto 0 0;background:color-mix(in srgb,var(--blue) 30%,transparent);transition:width .4s}
+.poll-label,.poll-pct{position:relative}
+.poll-opt.mine{border-color:var(--blue)}
+.composer-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
+.tools{gap:6px}
+.tool{display:inline-flex;align-items:center;gap:6px;background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:8px 11px;font-size:13px;font-weight:600;cursor:pointer}
+.tool input{display:none}
+.attach-preview{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.attach-thumb{position:relative;width:86px;height:86px;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.attach-thumb img{width:100%;height:100%;object-fit:cover}
+.attach-thumb button{position:absolute;top:4px;right:4px;padding:4px;border-radius:50%;background:#000a}
+.attach-box{margin-top:10px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--soft);display:grid;gap:8px}
+
+/* ---------- Misc components ---------- */
+.stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}
+.stat{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.stat b{display:block;font-size:20px}.stat span{font-size:12px;color:var(--muted)}
+.badge{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:3px 8px;font-size:11px;font-weight:800;background:#1d4f91;color:#dcecff}
+.badge .ic{width:11px;height:11px}
+.badge.verified{background:#214e9a}.badge.creator{background:#6133a3;color:#f1e6ff}.badge.plus{background:#59451b;color:#ffe28a}
+.online-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#45d483;margin-right:4px}
+.notify-dot{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#ff4f72;color:white;font-size:10px;font-weight:800}
+.story-row{display:flex;gap:12px;overflow-x:auto;padding:8px 2px}
+.story-bubble{min-width:76px;text-align:center;font-size:12px;cursor:pointer;display:grid;justify-items:center;gap:5px}
+.story-ring{padding:3px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--purple))}
+.story-ring .pfp>.avatar{box-shadow:0 0 0 2px var(--panel)}
+.shop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:12px}
+.shop-item{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px 10px;text-align:center;display:grid;justify-items:center;gap:6px}
+.shop-item p{margin:0}
+.shop-item.plus-item{border-color:#8a6a1e}
+.theme-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.theme-card{flex-direction:column;background:var(--panel2);border:2px solid var(--line);color:var(--text);padding:10px}
+.theme-card.selected{border-color:var(--blue)}
+.theme-swatch{display:flex;gap:4px;width:100%;height:54px;border-radius:9px;padding:8px;align-items:flex-end;border:1px solid #8884}
+.theme-swatch i{flex:1;border-radius:4px;height:60%}
+.sw-default{background:#0b1020}.sw-default i:nth-child(1){background:#141c35}.sw-default i:nth-child(2){background:#3985ff;height:80%}.sw-default i:nth-child(3){background:#984dff}
+.sw-light{background:#f3f5fa}.sw-light i:nth-child(1){background:#fff}.sw-light i:nth-child(2){background:#3985ff;height:80%}.sw-light i:nth-child(3){background:#d8deea}
+.sw-dark{background:#08080a}.sw-dark i:nth-child(1){background:#1c1c21}.sw-dark i:nth-child(2){background:#f2f2f4;height:80%}.sw-dark i:nth-child(3){background:#2c2c33}
+.shorts-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.short{min-width:0}.short video,.short iframe{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:13px;background:#050914;border:0;display:block}
+
+/* ---------- Avatar Studio ---------- */
+.avatar-stage{position:relative;border-radius:18px;background:radial-gradient(circle at 50% 25%,#314779,#11182d 70%);border:1px solid var(--line);margin:12px 0;overflow:hidden}
+body[data-theme="light"] .avatar-stage{background:radial-gradient(circle at 50% 25%,#e4ecff,#b8c8ec 75%)}
+body[data-theme="dark"] .avatar-stage{background:radial-gradient(circle at 50% 25%,#2a2a33,#0d0d10 70%)}
+#avatarPreview{width:100%;height:340px;cursor:grab;touch-action:pan-y}
+#avatarPreview canvas{display:block}
+#avatarPreview:active{cursor:grabbing}
+.stage-hint{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-size:12px;color:#c7d3f1;pointer-events:none}
+body[data-theme="light"] .stage-hint{color:#3c4a6b}
+.avatar-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.avatar-controls label{display:block;font-weight:650;margin-bottom:6px}
+.avatar-choice{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px}
+.avatar-choice button{font-size:13px;padding:8px 11px;background:var(--panel2);border:1px solid var(--line);color:var(--text)}
+.avatar-choice button.swatch{width:36px;height:36px;padding:0;border-radius:50%;border:2px solid #ffffff55}
+.avatar-choice button.selected{outline:2px solid #8bb7ff;outline-offset:1px;background:#294b83;color:#fff}
+.avatar-choice button.swatch.selected{background-clip:padding-box}
+
+/* ---------- Startup menu, splash, overlays ---------- */
+.splash{position:fixed;inset:0;z-index:9500;display:grid;place-content:center;justify-items:center;gap:14px;background:var(--bg);transition:opacity .45s}
+.splash.fade{opacity:0;pointer-events:none}
+.splash img{width:96px;height:96px;border-radius:24px;animation:rise .6s ease both;box-shadow:0 10px 40px #5a4dff55}
+.loader{width:30px;height:30px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--blue);animation:spin .9s linear infinite}
+.start{position:fixed;inset:0;z-index:9000;display:grid;place-items:center;padding:20px;overflow:auto;background:radial-gradient(circle at 25% 10%,var(--glow),transparent 50%),radial-gradient(circle at 85% 90%,color-mix(in srgb,var(--purple) 22%,transparent),transparent 45%),var(--bg)}
+.start-card{width:min(420px,100%);text-align:center;animation:rise .5s ease both}
+.start-logo img{width:88px;height:88px;border-radius:22px;box-shadow:0 10px 40px #5a4dff55}
+.brand.xl{font-size:46px;margin:8px 0 4px}
+.start-buttons{display:grid;gap:10px;margin:22px 0 10px}
+.auth-btn{width:100%;padding:13px 16px;font-size:15px;gap:10px}
+.auth-btn svg{width:20px;height:20px}
+.auth-btn.google{background:#fff;color:#1f1f1f;border:1px solid #dadce0}
+.or{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px;margin:4px 0}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+#emailForm{display:grid;gap:10px;text-align:left;margin:20px 0 10px}
+#emailForm h2{text-align:center}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.age-gate-overlay{position:fixed;inset:0;background:rgba(5,8,18,.92);display:flex;align-items:center;justify-content:center;padding:20px;z-index:99999}
+.age-gate-card{width:min(420px,100%);background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 20px 70px rgba(0,0,0,.45)}
+.age-gate-card input{margin:8px 0}.age-gate-card button{width:100%;margin-top:8px}
+.modal{position:fixed;inset:0;z-index:9800;background:#000b;display:grid;place-items:center;padding:16px}
+.modal-card{position:relative;width:min(560px,100%);max-height:90vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}
+.modal-x{position:absolute;top:10px;right:10px}
+.zoom-img{width:100%;border-radius:12px;display:block}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.side{order:2}header{padding:10px}.wrap{padding:12px}.brand{font-size:21px}#status,#userMini{display:none}.stat-grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body data-theme="default">
+
+<div id="splash" class="splash"><div class="brand" style="font-size:30px">MultyZaul™</div><div class="loader"></div></div>
+
+<!-- Startup menu -->
+<div id="startMenu" class="start hidden">
+  <div class="start-card">
+        <h1 class="brand xl">MultyZaul™</h1>
+    <p class="muted">Connect, share posts, discover people, and keep up with your community.</p>
+    <div id="startButtons" class="start-buttons">
+      <button class="auth-btn google" id="googleBtn"><span id="gLogo"></span>Continue with Google</button>
+      <button class="auth-btn" id="emailBtn" data-icon="mail">Continue with email</button>
+      <div class="or"><span>or</span></div>
+      <button class="auth-btn secondary" id="guestBtn" data-icon="eye">View as guest</button>
+    </div>
+    <form id="emailForm" class="hidden" novalidate>
+      <h2 id="emailTitle">Sign in with email</h2>
+      <input id="emailName" class="hidden" placeholder="Display name" maxlength="40" autocomplete="nickname">
+      <input id="emailAddr" type="email" placeholder="Email" autocomplete="email">
+      <input id="emailPass" type="password" placeholder="Password (6+ characters)" autocomplete="current-password">
+      <button type="submit" id="emailSubmit">Sign in</button>
+      <div class="between small"><a href="#" id="emailModeToggle">Create an account</a><a href="#" id="forgotPass">Forgot password?</a></div>
+      <button type="button" class="secondary" id="emailBack" data-icon="back">Back</button>
+    </form>
+    <div id="startMessage" class="small"></div>
+    <button id="startInstall" class="secondary auth-btn hidden" data-icon="share" style="margin-top:8px">Install the MultyZaul app</button>
+    <button id="startClose" class="link-btn hidden">Keep browsing as guest</button>
+    <p class="small">Be respectful and protect your personal information.</p>
+  </div>
+</div>
+
+<header>
+  <div class="brand-wrap"><div class="brand">MultyZaul™</div></div>
+  <div class="top-actions">
+    <span id="status">Connecting…</span><span id="userMini" class="small"></span>
+    <button id="installBtn" class="hidden" data-icon="share">Install app</button>
+    <button id="themeToggle" class="secondary icon-btn" title="Switch theme" data-icon="palette"></button>
+    <button id="signInBtn" class="hidden">Sign in</button>
+    <button id="signOutBtn" class="secondary hidden" data-icon="logout">Sign out</button>
+  </div>
+</header>
+
+<div id="ageGate" class="age-gate-overlay hidden">
+  <div class="age-gate-card">
+    <h2>Age verification</h2>
+    <p class="muted">Enter your birthday to verify your age before using MultyZaul.</p>
+    <label for="birthDate">Birthday</label>
+    <input id="birthDate" type="date" autocomplete="bday">
+    <button id="verifyAgeBtn">Verify age</button>
+    <div id="ageGateMessage" class="small"></div>
+  </div>
+</div>
+
+<div id="modal" class="modal hidden"><div class="modal-card"><button class="secondary icon-btn modal-x" id="modalClose" data-icon="x" aria-label="Close"></button><div id="modalBody"></div></div></div>
+
+<div class="wrap">
+<div id="app" class="hidden">
+<nav id="nav">
+<button class="active" data-page="home" data-icon="home">Home</button>
+<button data-page="stories" data-icon="stories">Stories</button>
+<button data-page="discover" data-icon="search">Discover</button>
+<button data-page="shorts" data-icon="play">Shorts</button>
+<button data-page="messages" data-icon="chat" class="acct-only">Messages</button>
+<button data-page="groups" data-icon="groups" class="acct-only">Group chats</button>
+<button data-page="friends" data-icon="users" class="acct-only">Friends</button>
+<button data-page="notifications" data-icon="bell" class="acct-only">Notifications <span id="notifyBadge" class="notify-dot hidden">0</span></button>
+<button data-page="avatar-studio" data-icon="avatar" class="acct-only">Avatar Studio</button>
+<button data-page="shop" data-icon="shop" class="acct-only">Shop</button>
+<button data-page="achievements" data-icon="trophy" class="acct-only">Achievements</button>
+<button data-page="profile" data-icon="user" class="acct-only">Profile</button>
+<button data-page="creator" data-icon="chart" class="acct-only">Creator</button>
+<button data-page="settings" data-icon="gear">Settings</button>
+<button data-page="admin" id="adminNav" data-icon="shield" class="hidden">Admin</button>
+</nav>
+<div class="grid"><main>
+
+<section id="page-home">
+  <div id="guestBanner" class="card notice hidden"><div class="between" style="flex-wrap:wrap"><span>You're browsing as a guest. Create an account to post, like, comment, and message.</span><button data-need-account>Create account</button></div></div>
+  <div class="card"><div class="between"><h2>Stories</h2><button class="secondary" data-page-jump="stories">View all</button></div><div id="storyStrip" class="story-row"></div></div>
+  <div class="card acct-only" id="composer">
+    <h2>What's happening?</h2>
+    <textarea id="postText" maxlength="3000" placeholder="Share something with everyone…"></textarea>
+    <div id="attachPreview" class="attach-preview"></div>
+    <div id="videoBox" class="attach-box hidden">
+      <div class="between"><b>Video</b><button class="secondary icon-btn" data-clear="video" data-icon="x" aria-label="Remove video"></button></div>
+      <input id="postVideoURL" type="url" placeholder="YouTube link or direct .mp4 / .webm link (https://…)">
+    </div>
+    <div id="pollBox" class="attach-box hidden">
+      <div class="between"><b>Poll</b><button class="secondary icon-btn" data-clear="poll" data-icon="x" aria-label="Remove poll"></button></div>
+      <input id="pollQuestion" maxlength="140" placeholder="Poll question (optional)">
+      <div id="pollOptions" style="display:grid;gap:8px"></div>
+      <div><button class="secondary" id="addPollOption" data-icon="plus">Add option</button></div>
+    </div>
+    <div class="composer-bar">
+      <div class="row tools wrap">
+        <label class="tool" title="Add photos"><span data-icon="image"></span>Photo<input id="postImages" type="file" accept="image/*" multiple></label>
+        <button class="tool" id="addVideo" data-icon="video">Video</button>
+        <button class="tool" id="addPoll" data-icon="poll">Poll</button>
+      </div>
+      <button id="publishPost">Post</button>
+    </div>
+    <div id="postMessage" class="small"></div>
+  </div>
+  <div id="feed"></div>
+</section>
+
+<section id="page-discover" class="hidden">
+  <div class="card"><h1>Discover</h1>
+    <input id="searchInput" placeholder="Search people, usernames, posts, or #hashtags…">
+    <div class="row wrap" style="margin-top:10px"><button class="secondary" id="peopleSearchBtn" data-icon="users">People</button><button class="secondary" id="postSearchBtn" data-icon="comment">Posts</button><button class="secondary" id="trendSearchBtn" data-icon="chart">Trending</button></div>
+    <div id="searchResults"></div>
+  </div>
+  <div class="card"><div class="between"><h2>Public posts</h2><button class="secondary" id="loadMorePosts">Load more</button></div></div>
+  <div id="discoverFeed"></div>
+</section>
+
+<section id="page-shorts" class="hidden">
+  <div class="card acct-only"><h1>Shorts</h1><p class="muted">Share short vertical videos with the MultyZaul community.</p><div class="field"><input id="shortVideoURL" type="url" placeholder="YouTube Shorts link or direct video link (https://…)"></div><button id="uploadShort">Publish Short</button><div id="shortMessage" class="small"></div></div>
+  <div id="shortsList" class="shorts-grid"></div>
+</section>
+
+<section id="page-messages" class="hidden"><div class="card"><h1>Messages</h1><p class="muted">Messages are available with people you have added as friends.</p><div class="row"><input id="messageUser" placeholder="Friend's username"><button id="openChat">Open</button></div><div id="chatArea" class="hidden"><h2 id="chatTitle" style="margin-top:14px"></h2><div id="chatMessages" style="max-height:360px;overflow:auto"></div><div class="row"><input id="messageText" placeholder="Write a message…"><button id="sendMessage">Send</button></div></div><div id="messageInfo" class="small"></div></div></section>
+
+<section id="page-friends" class="hidden"><div class="card"><h1>Friends</h1><h2>Friend requests</h2><div id="requests"></div><h2 style="margin-top:14px">Your friends</h2><div id="friendsList"></div></div></section>
+
+<section id="page-avatar-studio" class="hidden"><div class="card">
+  <h1>Avatar Studio</h1>
+  <p class="muted">Build a 3D character. Your saved avatar becomes your MultyZaul profile picture.</p>
+  <div class="avatar-stage"><div id="avatarPreview"></div><div class="stage-hint">Drag to rotate</div></div>
+  <div class="avatar-controls">
+    <div><label>Skin tone</label><div id="skinChoices" class="avatar-choice"></div></div>
+    <div><label>Hair style</label><div id="hairStyleChoices" class="avatar-choice"></div></div>
+    <div><label>Hair color</label><div id="hairColorChoices" class="avatar-choice"></div></div>
+    <div><label>Eyes</label><div id="eyesChoices" class="avatar-choice"></div></div>
+    <div><label>Clothing style</label><div id="outfitChoices" class="avatar-choice"></div></div>
+    <div><label>Clothing color</label><div id="outfitColorChoices" class="avatar-choice"></div></div>
+    <div><label>Accessory</label><div id="accessoryChoices" class="avatar-choice"></div></div>
+    <div><label>Emote</label><div id="emoteChoices" class="avatar-choice"></div></div>
+  </div>
+  <div class="row wrap"><button id="saveAvatar" data-icon="check">Save avatar</button><button id="removeAvatar" class="secondary">Remove avatar</button><button id="resetAvatar" class="secondary">Reset</button></div>
+  <div id="avatarMessage" class="small"></div>
+</div></section>
+
+<section id="page-profile" class="hidden">
+  <div class="card"><h1>Your profile</h1><div id="ownProfile" class="profile-box"></div></div>
+  <div class="card"><h2>Edit profile</h2>
+    <div class="field"><label>Display name</label><input id="editName" maxlength="40"></div>
+    <div class="field"><label>Username (letters, numbers, underscores)</label><input id="editUsername" maxlength="20"></div>
+    <div class="field"><label>Bio</label><textarea id="editBio" maxlength="240"></textarea></div>
+    <div class="field"><label>Profile picture</label>
+      <div class="row wrap"><span id="editPhotoPreview"></span><label class="file-label"><span data-icon="camera"></span>Choose photo<input id="photoFile" type="file" accept="image/*"></label><button class="secondary" id="useAccountPhoto">Use account photo</button></div>
+      <p class="small">A saved 3D avatar is shown instead of your photo. Remove it in Avatar Studio to show your photo.</p>
+    </div>
+    <div class="field"><label>Banner</label>
+      <div id="editBannerPreview" class="banner" style="margin-bottom:10px"></div>
+      <div class="row wrap"><label class="file-label"><span data-icon="image"></span>Choose banner<input id="bannerFile" type="file" accept="image/*"></label><button class="secondary" id="removeBanner">Remove banner</button></div>
+    </div>
+    <button id="saveProfile" style="margin-top:6px">Save profile</button><div id="profileMessage" class="small"></div>
+  </div>
+</section>
+
+<section id="page-notifications" class="hidden"><div class="card"><div class="between"><h1>Notifications</h1><button id="markNotificationsRead" class="secondary">Mark all read</button></div><div id="notificationsList"></div></div></section>
+
+<section id="page-creator" class="hidden"><div class="card"><h1>Creator Dashboard</h1><p class="muted">Track how your MultyZaul content is doing.</p><div class="stat-grid" id="creatorStats"></div></div><div class="card"><h2>Your top posts</h2><div id="creatorTopPosts"></div></div></section>
+
+<section id="page-settings" class="hidden">
+  <div class="card"><h1>Settings</h1><h2>Theme</h2><div id="themeChoices" class="theme-grid"></div></div>
+  <div class="card acct-only"><h2>Privacy &amp; safety</h2><div class="field"><label style="font-weight:500"><input type="checkbox" id="allowFriendRequests" checked> Allow friend requests</label></div><div class="field"><label style="font-weight:500"><input type="checkbox" id="showOnlineStatus" checked> Show online status</label></div><button id="saveSettings">Save settings</button><div id="settingsMessage" class="small"></div></div>
+</section>
+
+<section id="page-achievements" class="hidden"><div class="card"><h1>Achievements</h1><p class="muted">Complete community milestones to earn Crystals. Each reward can be claimed once.</p><div id="achievementList"></div><div id="achievementMessage" class="small"></div></div></section>
+
+<section id="page-stories" class="hidden"><div class="card acct-only"><h1>Stories</h1><p class="muted">Stories disappear after 24 hours.</p><input id="storyText" maxlength="240" placeholder="What's your story?"><button id="publishStory" style="margin-top:8px">Share story</button><div id="storyMessage" class="small"></div></div><div id="storiesList"></div></section>
+
+<section id="page-groups" class="hidden"><div class="card"><h1>Group chats</h1><p class="muted">Create a group with friends by entering their usernames, separated by commas.</p><input id="groupName" maxlength="40" placeholder="Group name"><input id="groupMembers" placeholder="Friend usernames, comma-separated" style="margin-top:8px"><button id="createGroup" style="margin-top:8px">Create group</button><div id="groupMessage" class="small"></div><div id="groupsList"></div></div><div class="card hidden" id="groupChatPanel"><h2 id="groupChatTitle">Group</h2><div id="groupMessages" style="max-height:300px;overflow:auto"></div><div class="row"><input id="groupMessageInput" placeholder="Message the group"><button id="sendGroupMessage">Send</button></div></div></section>
+
+<section id="page-shop" class="hidden">
+  <div class="card"><div class="between"><h1>MultyZaul Shop</h1><span class="pill"><span data-icon="gem"></span><b id="crystalBalance">0</b> Crystals</span></div>
+    <p class="muted">Spend Crystals on profile frames. Claim a daily reward to earn more. OnPlus is not sold in this shop.</p>
+    <div class="row wrap"><button id="claimCrystals" class="secondary" data-icon="gift">Claim daily 25 Crystals</button><button id="unequipFrame" class="secondary hidden">Remove frame</button></div>
+    <div id="crystalMessage" class="small"></div>
+    <div id="shopItems" class="shop-grid"></div>
+  </div>
+  <div class="card"><h2>OnPlus membership</h2><div id="plusStatus"></div><p class="muted">Try OnPlus free for 7 days. The trial is available once per account. OnPlus members get a star badge, profile themes, exclusive frames, and unlimited Shards.</p><button id="startPlusTrial">Start 7-day free trial</button><div id="plusMessage" class="small"></div></div>
+  <div class="card"><h2>Profile theme (OnPlus)</h2><div id="profileThemeChoices" class="row wrap"></div></div>
+</section>
+
+<section id="page-public-profile" class="hidden"><div class="card"><button class="secondary" id="backFromPublic" data-icon="back">Back</button><div id="publicProfile" class="profile-box" style="margin-top:12px"></div></div></section>
+
+<section id="page-admin" class="hidden">
+  <div class="card">
+    <h1>MultyZaul Admin Panel</h1>
+    <p class="muted">Owner and authorized staff tools. Commands are checked against your account role.</p>
+    <div class="notice" id="adminIdentity">Checking permissions…</div>
+    <label for="adminCommand">Command</label>
+    <div class="row" style="margin-top:8px"><input id="adminCommand" placeholder="e.g. give verified username"><button id="runAdminCommand">Run</button></div>
+    <div id="adminMessage" class="small" style="margin-top:8px"></div>
+  </div>
+  <div class="card">
+    <h2>Available commands</h2>
+    <div class="small">
+      <p><code>ban username</code> · <code>kick username</code> · <code>timeout username</code></p>
+      <p><code>shutdown web</code> · <code>give admin username</code> · <code>give mod username</code></p>
+      <p><code>give verified username</code> · <code>give co owner username</code> · <code>give dev rank username</code></p>
+      <p><code>give xp member username amount</code></p>
+      <p class="muted">Timeout defaults to 10 minutes. XP amount must be a positive whole number.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+<aside class="side"><div class="card"><h2>Your account</h2><div id="sideUser" class="muted">Sign in to get started.</div></div><div class="card"><h2>About MultyZaul</h2><p class="muted">A place to connect and share with people. Be respectful and protect your personal information.</p><span class="pill">MultyZaul community</span></div></aside>
+</div>
+</div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut, signInAnonymously, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail, sendEmailVerification, updateProfile } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getFirestore, collection, doc, setDoc, getDoc, addDoc, updateDoc, deleteDoc, onSnapshot, query, orderBy, serverTimestamp, where, limit, getDocs } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+let THREE=null;
+try{THREE=await import("https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js")}catch(e){console.warn("3D avatars unavailable:",e)}
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCghg83g-uOUOT6PMSrS88sDeO55_HAfnI",
+  authDomain: "online-36946.firebaseapp.com",
+  projectId: "online-36946",
+  storageBucket: "online-36946.firebasestorage.app",
+  messagingSenderId: "862122300869",
+  appId: "1:862122300869:web:38f55cf996e0feb0b5e7ac",
+  measurementId: "G-6SRQR8M84V"
+};
+const app=initializeApp(firebaseConfig), auth=getAuth(app), db=getFirestore(app);
+const $=id=>document.getElementById(id);
+let me=null, myProfile=null, feedUnsub=null, shortsUnsub=null, friendsUnsub=null, requestsUnsub=null, chatUnsub=null, notificationsUnsub=null, groupUnsub=null, currentChat=null, activeGroup=null, allPosts=[], moderationUnsub=null, siteUnsub=null, postsPageSize=20, lastSearchMode="people", lastPage="home";
+const postIndex=new Map(), openComments=new Set();
+const OWNER_UID="jYw9bZGOZJeR3tr0dZlIDRBY0DT2";
+const isOwner=()=>!!me&&me.uid===OWNER_UID;
+const isGuest=()=>!!me&&me.isAnonymous;
+const roleOf=()=>isOwner()?"owner":(myProfile?.role==="owner"?"member":(myProfile?.role||"member"));
+const canAdmin=()=>!isGuest()&&["owner","co-owner","admin","mod"].includes(roleOf());
+const say=(id,msg,cls="")=>{const e=$(id);if(e){e.textContent=msg;e.className="small "+(cls||"");}};
+const safe=(s="")=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const initials=(s="P")=>String(s).trim().slice(0,1).toUpperCase()||"P";
+const cssURL=u=>String(u).replace(/['"()\\\s]/g,c=>"%"+c.charCodeAt(0).toString(16).padStart(2,"0"));
+const plink=uid=>uid?`data-profile="${safe(uid)}" role="button" tabindex="0"`:"";
+const lsGet=k=>{try{return localStorage.getItem(k)}catch{return null}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
+function safeLinkURL(v){try{const u=new URL(String(v||""));return (u.protocol==="https:"||u.protocol==="http:")?u.href:""}catch{return ""}}
+function safeMediaURL(v){const s=String(v||"");if(/^data:image\/(jpeg|png|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(s))return s;return safeLinkURL(s)}
+
+/* ---------- Icons (no emoji) ---------- */
+const ICONS={
+home:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>',
+stories:'<circle cx="12" cy="12" r="9" stroke-dasharray="4 3"/><circle cx="12" cy="12" r="4"/>',
+groups:'<path d="M4 5h16v10H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
+shop:'<path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 016 0"/>',
+trophy:'<path d="M8 4h8v5a4 4 0 01-8 0z"/><path d="M8 6H5a3 3 0 003 4M16 6h3a3 3 0 01-3 4M12 13v4M8 20h8"/>',
+search:'<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>',
+play:'<rect x="5" y="3" width="14" height="18" rx="3"/><path d="M10 9l5 3-5 3z"/>',
+chat:'<path d="M4 5h16v11H8l-4 3z"/>',
+comment:'<path d="M4 5h16v11H8l-4 3z"/>',
+users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0113 0"/><path d="M16 4.5a3.5 3.5 0 010 7M18 14a6 6 0 013.5 6"/>',
+bell:'<path d="M6 16v-5a6 6 0 0112 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 004 0"/>',
+avatar:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/><path d="M9 7.5h.01M15 7.5h.01"/>',
+user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/>',
+chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>',
+shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',
+heart:'<path d="M12 20s-7-4.5-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.5-7 10-7 10z"/>',
+repost:'<path d="M4 9V7a2 2 0 012-2h12M15 2l3 3-3 3M20 15v2a2 2 0 01-2 2H6M9 22l-3-3 3-3"/>',
+bookmark:'<path d="M6 3h12v18l-6-4-6 4z"/>',
+share:'<path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 14v6h14v-6"/>',
+image:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 16l-5-5-9 9"/>',
+video:'<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/>',
+poll:'<path d="M5 20v-8M12 20V5M19 20v-5"/>',
+x:'<path d="M6 6l12 12M18 6L6 18"/>',
+flag:'<path d="M5 21V4h11l-2 4 2 4H5"/>',
+trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
+mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+gem:'<path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M9 3l3 18 3-18"/>',
+star:'<path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1 6.2L12 17.3l-5.5 3 1-6.2L3 9.7l6.2-.9z"/>',
+check:'<path d="M5 12l5 5 9-10"/>',
+crown:'<path d="M3 8l4 4 5-7 5 7 4-4-2 11H5z"/>',
+palette:'<path d="M12 3a9 9 0 100 18c1.5 0 2-1 2-2s-1-1.5-1-2.5 1-1.5 2-1.5h2a4 4 0 004-4c0-4.5-4-8-9-8z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7" r="1"/>',
+gift:'<rect x="3" y="8" width="18" height="5"/><path d="M5 13v8h14v-8M12 8v13M12 8S10 3 7.5 4.5 9 8 12 8zM12 8s2-5 4.5-3.5S15 8 12 8z"/>',
+plus:'<path d="M12 5v14M5 12h14"/>',
+logout:'<path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/>',
+back:'<path d="M15 5l-7 7 7 7"/>',
+camera:'<path d="M4 7h4l2-3h4l2 3h4v13H4z"/><circle cx="12" cy="13" r="4"/>',
+lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>'
+};
+const I=(n,cls="")=>`<svg class="ic ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]||""}</svg>`;
+
+const GOOGLE_G=`<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>`;
+$("gLogo").innerHTML=GOOGLE_G;
+document.querySelectorAll("[data-icon]").forEach(el=>el.insertAdjacentHTML("afterbegin",I(el.dataset.icon)));
+
+/* ---------- Themes ---------- */
+const THEMES={default:{label:"Default",color:"#10152d"},light:{label:"Light",color:"#f3f5fa"},dark:{label:"Dark",color:"#08080a"}};
+function applyTheme(t){
+  if(!THEMES[t])t="default";
+  document.body.dataset.theme=t;
+  document.querySelectorAll('meta[name="theme-color"]').forEach(m=>m.content=THEMES[t].color);
+  lsSet("divline_theme",t);renderThemeChoices();
+}
+function renderThemeChoices(){
+  const el=$("themeChoices");if(!el)return;const cur=document.body.dataset.theme;
+  el.innerHTML=Object.entries(THEMES).map(([k,t])=>`<button class="theme-card ${cur===k?"selected":""}" data-theme-pick="${k}"><span class="theme-swatch sw-${k}"><i></i><i></i><i></i></span><span>${t.label}${cur===k?" "+I("check"):""}</span></button>`).join("");
+  el.querySelectorAll("[data-theme-pick]").forEach(b=>b.onclick=()=>setTheme(b.dataset.themePick));
+}
+async function setTheme(t){
+  applyTheme(t);
+  if(me&&!me.isAnonymous&&myProfile){myProfile.appTheme=t;try{await setDoc(doc(db,"users",me.uid),{appTheme:t},{merge:true})}catch{}}
+}
+$("themeToggle").onclick=()=>{const order=Object.keys(THEMES),i=order.indexOf(document.body.dataset.theme);setTheme(order[(i+1)%order.length])};
+applyTheme(lsGet("divline_theme")||"default");
+
+/* ---------- Modal ---------- */
+function showModal(html){$("modalBody").innerHTML=html;$("modal").classList.remove("hidden")}
+function hideModal(){$("modal").classList.add("hidden");$("modalBody").innerHTML=""}
+$("modalClose").onclick=hideModal;
+$("modal").addEventListener("click",e=>{if(e.target===$("modal"))hideModal()});
+
+/* ---------- 3D Avatar ---------- */
+const AV={
+  skin:["#fde3cf","#f7d7bd","#e9b995","#d99b72","#b97850","#875438","#6a4029","#593723"],
+  hairStyle:["short","long","curly","bob","spiky","bun","shaved"],
+  hairColor:["#211a18","#493027","#8a512e","#d6a34a","#f0d58a","#c9cbd2","#b83d48","#6847a8","#277c83","#3a6fd8"],
+  eyes:["round","happy","sleepy","wink"],
+  outfit:["hoodie","tee","jacket"],
+  outfitColor:["#3985ff","#984dff","#e94f84","#20a37a","#e49b35","#303849","#eeeeee","#d93b3b","#18a3b8","#f2c230"],
+  accessory:["none","glasses","headphones","beanie"],
+  emote:["wave","dance","jump","spin","clap","cheer","nod"]
+};
+const DEFAULT_AVATAR={skin:"#d99b72",hairStyle:"short",hairColor:"#211a18",eyes:"round",outfit:"hoodie",outfitColor:"#3985ff",accessory:"none",emote:"wave"};
+const AV_LABELS={short:"Short",long:"Long",curly:"Curly",bob:"Bob",spiky:"Spiky",bun:"Bun",shaved:"Buzz",round:"Round",happy:"Happy",sleepy:"Sleepy",wink:"Wink",hoodie:"Hoodie",tee:"T-shirt",jacket:"Jacket",none:"None",glasses:"Glasses",headphones:"Headphones",beanie:"Beanie",wave:"Wave",dance:"Dance",jump:"Jump",spin:"Spin",clap:"Clap",cheer:"Cheer",nod:"Nod"};
+function normAvatar(a){const o={};for(const k of Object.keys(DEFAULT_AVATAR))o[k]=AV[k].includes(a?.[k])?a[k]:DEFAULT_AVATAR[k];return o}
+function validAvatar(a){return a&&typeof a==="object"&&a.skin?normAvatar(a):null}
+
+function addLights(scene){
+  scene.add(new THREE.HemisphereLight(0xffffff,0x3a4560,1.5));
+  const d=new THREE.DirectionalLight(0xffffff,2.2);d.position.set(3,5,6);scene.add(d);
+  const r=new THREE.DirectionalLight(0x9db8ff,1.0);r.position.set(-4,3,-5);scene.add(r);
+}
+function disposeObj(o){o.traverse(c=>{if(c.geometry)c.geometry.dispose();if(c.material)(Array.isArray(c.material)?c.material:[c.material]).forEach(m=>m.dispose())})}
+function buildAvatar(raw){
+  const a=normAvatar(raw), g=new THREE.Group();
+  const M=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.6,metalness:0,...o});
+  const shade=(c,k)=>"#"+new THREE.Color(c).multiplyScalar(k).getHexString();
+  const skin=M(a.skin),skinD=M(shade(a.skin,.8)),hair=M(a.hairColor,{roughness:.85,side:THREE.DoubleSide}),shirt=M(a.outfitColor),shirtD=M(shade(a.outfitColor,.7)),
+    pants=M("#2b3247",{roughness:.8}),shoe=M("#16181f",{roughness:.5}),dark=M("#1e1a22",{roughness:.25}),white=M("#ffffff",{roughness:.3}),mouthM=M("#7a2f3a",{roughness:.5}),
+    blush=new THREE.MeshStandardMaterial({color:"#ff8a8a",transparent:true,opacity:.45,roughness:.9});
+  const mesh=(geo,mat,x=0,y=0,z=0,parent=g)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);parent.add(m);return m};
+  // legs & shoes
+  const legG=new THREE.CapsuleGeometry(.17,.5,6,14);mesh(legG,pants,-.2,.52,0);mesh(legG,pants,.2,.52,0);
+  const shoeG=new THREE.SphereGeometry(.19,18,12);mesh(shoeG,shoe,-.2,.12,.06).scale.set(1,.6,1.45);mesh(shoeG,shoe,.2,.12,.06).scale.set(1,.6,1.45);
+  // torso & neck
+  mesh(new THREE.CapsuleGeometry(.42,.5,8,24),shirt,0,1.32,0).scale.set(1,1,.72);
+  mesh(new THREE.CylinderGeometry(.13,.15,.25,16),skin,0,2.02,0);
+  if(a.outfit==="hoodie"){
+    const hood=mesh(new THREE.TorusGeometry(.3,.11,12,28),shirtD,0,1.98,-.12);hood.rotation.x=Math.PI/2.4;
+    mesh(new THREE.BoxGeometry(.5,.22,.08),shirtD,0,1.0,.29);
+    const sg=new THREE.CylinderGeometry(.015,.015,.3,6);mesh(sg,white,-.09,1.72,.31);mesh(sg,white,.09,1.72,.31);
+  }else if(a.outfit==="jacket"){
+    mesh(new THREE.BoxGeometry(.03,.55,.03),M("#dcdcdc",{metalness:.6,roughness:.3}),0,1.32,.305);
+    const lg=new THREE.BoxGeometry(.12,.32,.03);const l1=mesh(lg,shirtD,-.1,1.72,.3);l1.rotation.z=-.35;const l2=mesh(lg,shirtD,.1,1.72,.3);l2.rotation.z=.35;
+    const col=mesh(new THREE.TorusGeometry(.2,.06,10,24),shirtD,0,1.96,0);col.rotation.x=Math.PI/2;
+  }else{
+    const col=mesh(new THREE.TorusGeometry(.17,.03,8,24),shirtD,0,1.95,0);col.rotation.x=Math.PI/2;
+  }
+  // arms (pivot at shoulder)
+  const armG=new THREE.CapsuleGeometry(.12,.55,6,12),handG=new THREE.SphereGeometry(.14,16,12),shoulderG=new THREE.SphereGeometry(.16,16,12);
+  const mkArm=s=>{
+    const p=new THREE.Group();p.position.set(s*.48,1.8,0);g.add(p);
+    mesh(shoulderG,shirt,0,0,0,p);
+    mesh(armG,a.outfit==="tee"?skin:shirt,0,-.4,0,p);
+    if(a.outfit==="tee")mesh(new THREE.CylinderGeometry(.16,.15,.3,16),shirt,0,-.12,0,p);
+    else mesh(new THREE.CylinderGeometry(.15,.15,.1,16),shirtD,0,-.72,0,p);
+    mesh(handG,skin,0,-.82,0,p);
+    p.rotation.z=s*.12;return p;
+  };
+  const armL=mkArm(-1),armR=mkArm(1);
+  // head group (pivot at neck)
+  const head=new THREE.Group();head.position.set(0,2.05,0);g.add(head);
+  const H=(geo,mat,x,y,z)=>mesh(geo,mat,x,y-2.05,z,head);
+  const HY=2.62,eyeY=HY+.04;
+  H(new THREE.SphereGeometry(.55,40,28),skin,0,HY,0).scale.set(1,1.04,.96);
+  const earG=new THREE.SphereGeometry(.11,16,12);H(earG,skin,-.54,HY-.02,0).scale.set(.55,1,.8);H(earG,skin,.54,HY-.02,0).scale.set(.55,1,.8);
+  H(new THREE.SphereGeometry(.05,12,10),skinD,0,HY-.08,.53);
+  const chG=new THREE.SphereGeometry(.075,14,10);H(chG,blush,-.3,HY-.13,.43).scale.set(1,.6,.35);H(chG,blush,.3,HY-.13,.43).scale.set(1,.6,.35);
+  const eyeG=new THREE.SphereGeometry(.075,18,14),hiG=new THREE.SphereGeometry(.024,10,8);
+  const openEye=x=>{H(eyeG,dark,x,eyeY,.49).scale.set(1,1.3,.55);H(hiG,white,x-.025,eyeY+.04,.53)};
+  const arcEye=(x,flip)=>{const m=H(new THREE.TorusGeometry(.075,.02,8,20,Math.PI),dark,x,eyeY,.5);if(flip)m.rotation.z=Math.PI};
+  if(a.eyes==="round"){openEye(-.19);openEye(.19)}
+  else if(a.eyes==="happy"){arcEye(-.19,false);arcEye(.19,false)}
+  else if(a.eyes==="sleepy"){arcEye(-.19,true);arcEye(.19,true)}
+  else{openEye(-.19);arcEye(.19,false)}
+  const bG=new THREE.BoxGeometry(.14,.035,.04);[-.19,.19].forEach(x=>{H(bG,hair,x,eyeY+.16,.46).rotation.z=x<0?.12:-.12});
+  const mo=H(new THREE.TorusGeometry(.1,.022,8,20,Math.PI),mouthM,0,HY-.2,.49);mo.rotation.set(.35,0,Math.PI);
+  // hair
+  const capG=(r,len)=>new THREE.SphereGeometry(r,40,20,0,Math.PI*2,0,len);
+  const backG=(r,len)=>new THREE.SphereGeometry(r,40,24,Math.PI,Math.PI,0,len);
+  const sc=o=>{o.scale.set(1,1.04,.98);return o};
+  const st=a.hairStyle;
+  if(st==="shaved"){sc(H(capG(.565,Math.PI*.42),hair,0,HY,0))}
+  else{
+    sc(H(capG(.585,Math.PI*.4),hair,0,HY,0));
+    sc(H(backG(.59,Math.PI*(st==="long"?.78:st==="bob"?.66:.6)),hair,0,HY,0));
+    if(st==="long")H(new THREE.CylinderGeometry(.6,.66,1.25,32,1,true,Math.PI*.36,Math.PI*1.28),hair,0,HY-.42,0).scale.set(1,1,.96);
+    if(st==="bob")H(new THREE.CylinderGeometry(.6,.64,.6,32,1,true,Math.PI*.3,Math.PI*1.4),hair,0,HY-.1,0).scale.set(1,1,.96);
+    if(st==="bun")H(new THREE.SphereGeometry(.24,20,16),hair,0,HY+.45,-.3);
+    if(st==="curly"){
+      const pg=new THREE.SphereGeometry(.15,14,10),n=46;
+      for(let i=0;i<n;i++){const y=1-(i/(n-1))*1.25,rr=Math.sqrt(Math.max(0,1-y*y)),th=i*2.39996,x=Math.cos(th)*rr,z=Math.sin(th)*rr;if(y<.15&&z>.35)continue;if(y<-.2&&z>0)continue;H(pg,hair,x*.6,HY+y*.62,z*.58)}
+    }
+    if(st==="spiky"){
+      const cg=new THREE.ConeGeometry(.13,.36,10),up=new THREE.Vector3(0,1,0);
+      [[0,1,0],[.45,.85,.2],[-.45,.85,.2],[.5,.8,-.35],[-.5,.8,-.35],[0,.85,-.5],[0,.88,.45],[.3,.95,-.1],[-.3,.95,-.1],[.75,.55,-.1],[-.75,.55,-.1],[0,.6,-.8]].forEach(p=>{
+        const v=new THREE.Vector3(...p).normalize();H(cg,hair,v.x*.6,HY+v.y*.6,v.z*.58).quaternion.setFromUnitVectors(up,v);
+      });
+    }
+  }
+  // accessories
+  if(a.accessory==="glasses"){
+    const fr=M("#1c1d24",{roughness:.3}),rg=new THREE.TorusGeometry(.11,.018,8,24);
+    H(rg,fr,-.19,eyeY,.55);H(rg,fr,.19,eyeY,.55);
+    H(new THREE.CylinderGeometry(.012,.012,.16,6),fr,0,eyeY+.01,.55).rotation.z=Math.PI/2;
+    const lens=new THREE.MeshStandardMaterial({color:"#bfe3ff",transparent:true,opacity:.25,roughness:.1}),lg=new THREE.CircleGeometry(.1,20);
+    H(lg,lens,-.19,eyeY,.55);H(lg,lens,.19,eyeY,.55);
+  }else if(a.accessory==="headphones"){
+    H(new THREE.TorusGeometry(.62,.045,10,32,Math.PI),M(shade(a.outfitColor,.6),{roughness:.4}),0,HY+.02,0);
+    const cupG=new THREE.CylinderGeometry(.17,.17,.12,20),cm=M(a.outfitColor);
+    [-1,1].forEach(s=>{H(cupG,cm,s*.6,HY-.02,0).rotation.z=Math.PI/2});
+  }else if(a.accessory==="beanie"){
+    const bm=M(a.outfitColor,{roughness:.9,side:THREE.DoubleSide}),len=Math.PI*.36;
+    sc(H(capG(.62,len),bm,0,HY+.02,0));
+    H(new THREE.TorusGeometry(.62*Math.sin(len),.07,10,36),M(shade(a.outfitColor,.75),{roughness:.9}),0,HY+.02+Math.cos(len)*.62*1.04,0).rotation.x=Math.PI/2;
+    H(new THREE.SphereGeometry(.13,14,12),M("#ffffff",{roughness:1}),0,HY+.72,0);
+  }
+  g.userData={armL,armR,head};
+  return g;
+}
+const thumbCache=new Map();let thumbR=null,thumbScene=null,thumbCam=null;
+function avatarThumb(a){
+  if(!THREE)return "";
+  const key=JSON.stringify([a.skin,a.hairStyle,a.hairColor,a.eyes,a.outfit,a.outfitColor,a.accessory]);
+  if(thumbCache.has(key))return thumbCache.get(key);
+  try{
+    if(!thumbR){
+      thumbR=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});
+      thumbR.setPixelRatio(1);thumbR.setSize(192,192,false);thumbR.setClearColor(0x000000,0);
+      thumbScene=new THREE.Scene();addLights(thumbScene);
+      thumbCam=new THREE.PerspectiveCamera(30,1,.1,50);thumbCam.position.set(0,2.5,4.3);thumbCam.lookAt(0,2.42,0);
+    }
+    const m=buildAvatar(a);m.rotation.y=-.3;thumbScene.add(m);
+    thumbR.render(thumbScene,thumbCam);
+    const url=thumbR.domElement.toDataURL("image/png");
+    thumbScene.remove(m);disposeObj(m);thumbCache.set(key,url);return url;
+  }catch(e){console.warn("Avatar render failed",e);thumbCache.set(key,"");return ""}
+}
+
+let draftAvatar={...DEFAULT_AVATAR}, studio=null;
+function initStudio(){
+  if(studio||!THREE)return;
+  const host=$("avatarPreview");
+  let renderer;
+  try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(e){host.innerHTML="<p class='muted' style='padding:20px;text-align:center'>3D preview isn't supported on this device.</p>";return}
+  renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1));host.appendChild(renderer.domElement);
+  const scene=new THREE.Scene();addLights(scene);
+  const cam=new THREE.PerspectiveCamera(30,1,.1,50);cam.position.set(0,1.9,8.6);cam.lookAt(0,1.65,0);
+  const shadow=new THREE.Mesh(new THREE.CircleGeometry(.9,32),new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.18}));shadow.rotation.x=-Math.PI/2;shadow.position.y=.005;scene.add(shadow);
+  const holder=new THREE.Group();scene.add(holder);
+  studio={renderer,scene,cam,holder,model:null,yaw:-.35,drag:null,lastDrag:0,t0:performance.now()};
+  const size=()=>{const w=host.clientWidth||300,h=host.clientHeight||340;renderer.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()};
+  new ResizeObserver(size).observe(host);size();
+  const c=renderer.domElement;
+  c.addEventListener("pointerdown",e=>{studio.drag={x:e.clientX,yaw:studio.yaw};c.setPointerCapture(e.pointerId)});
+  c.addEventListener("pointermove",e=>{if(!studio.drag)return;studio.yaw=studio.drag.yaw+(e.clientX-studio.drag.x)*.012;studio.lastDrag=performance.now()});
+  const end=()=>{studio.drag=null;studio.lastDrag=performance.now()};
+  c.addEventListener("pointerup",end);c.addEventListener("pointercancel",end);
+  const loop=()=>{requestAnimationFrame(loop);if(!studio.model||$("page-avatar-studio").classList.contains("hidden"))return;animateStudio();renderer.render(scene,cam)};
+  loop();
+}
+function updateStudioModel(){
+  if(!studio)return;
+  if(studio.model){studio.holder.remove(studio.model);disposeObj(studio.model)}
+  studio.model=buildAvatar(draftAvatar);studio.holder.add(studio.model);studio.t0=performance.now();
+}
+function animateStudio(){
+  const s=studio,m=s.model,u=m.userData,t=(performance.now()-s.t0)/1000;
+  if(!s.drag&&performance.now()-s.lastDrag>2500)s.yaw+=.004;
+  s.holder.rotation.y=s.yaw;
+  m.position.y=Math.sin(t*2)*.02;m.rotation.set(0,0,0);
+  u.armL.rotation.set(0,0,-.12);u.armR.rotation.set(0,0,.12);u.head.rotation.set(0,0,0);
+  switch(draftAvatar.emote){
+    case "wave":u.armR.rotation.z=2.6+Math.sin(t*9)*.3;u.head.rotation.z=Math.sin(t*2)*.06;break;
+    case "dance":m.rotation.y=Math.sin(t*4)*.4;m.position.y=Math.abs(Math.sin(t*8))*.15;u.armL.rotation.z=-(1.2+Math.sin(t*8)*.6);u.armR.rotation.z=1.2+Math.cos(t*8)*.6;u.head.rotation.z=Math.sin(t*8)*.1;break;
+    case "jump":{const ph=(t*1.6)%1;m.position.y=Math.max(0,Math.sin(ph*Math.PI))*.8;u.armL.rotation.z=-(.3+m.position.y*2.5);u.armR.rotation.z=.3+m.position.y*2.5;break}
+    case "spin":m.rotation.y=t*5;u.armL.rotation.z=-1.3;u.armR.rotation.z=1.3;break;
+    case "clap":{const k=.3+.3*Math.abs(Math.sin(t*7));u.armL.rotation.set(-1.3,0,k);u.armR.rotation.set(-1.3,0,-k);break}
+    case "cheer":u.armL.rotation.z=-(2.7+Math.sin(t*10)*.2);u.armR.rotation.z=2.7+Math.sin(t*10+1)*.2;m.position.y=Math.abs(Math.sin(t*5))*.12;break;
+    case "nod":u.head.rotation.x=Math.sin(t*6)*.25;break;
+  }
+}
+function renderAvatarStudio(){
+  const ids={skin:"skinChoices",hairStyle:"hairStyleChoices",hairColor:"hairColorChoices",eyes:"eyesChoices",outfit:"outfitChoices",outfitColor:"outfitColorChoices",accessory:"accessoryChoices",emote:"emoteChoices"};
+  for(const [key,id] of Object.entries(ids)){
+    const swatch=["skin","hairColor","outfitColor"].includes(key);
+    $(id).innerHTML=AV[key].map(v=>`<button type="button" class="${draftAvatar[key]===v?"selected ":""}${swatch?"swatch":""}" data-avatar-key="${key}" data-avatar-value="${v}" ${swatch?`style="background:${v}" title="${v}" aria-label="${key} ${v}"`:""}>${swatch?"":safe(AV_LABELS[v]||v)}</button>`).join("");
+  }
+  if(!THREE)$("avatarPreview").innerHTML="<p class='muted' style='padding:20px;text-align:center'>3D avatars couldn't load. Check your connection and refresh.</p>";
+  updateStudioModel();
+}
+document.querySelectorAll(".avatar-choice").forEach(el=>el.addEventListener("click",e=>{
+  const b=e.target.closest("[data-avatar-key]");if(!b)return;
+  draftAvatar[b.dataset.avatarKey]=b.dataset.avatarValue;renderAvatarStudio();
+}));
+$("saveAvatar").onclick=async()=>{
+  if(!requireAccount())return;
+  try{
+    const design=normAvatar(draftAvatar);
+    myProfile={...myProfile,avatarDesign:design};
+    await setDoc(doc(db,"users",me.uid),{avatarDesign:design},{merge:true});
+    refreshMe();say("avatarMessage","Avatar saved. It's now your MultyZaul profile picture.","success");
+  }catch(e){say("avatarMessage",friendlyError(e),"error")}
+};
+$("resetAvatar").onclick=()=>{draftAvatar={...DEFAULT_AVATAR};renderAvatarStudio();say("avatarMessage","Preview reset. Tap Save avatar to keep it.")};
+$("removeAvatar").onclick=async()=>{
+  if(!requireAccount())return;
+  try{
+    await setDoc(doc(db,"users",me.uid),{avatarDesign:null},{merge:true});
+    myProfile={...myProfile,avatarDesign:null};
+    refreshMe();say("avatarMessage","Avatar removed. Your profile photo is shown instead.","success");
+  }catch(e){say("avatarMessage",friendlyError(e),"error")}
+};
+
+/* ---------- Frames ---------- */
+const FRAME_CATALOG=[
+  {id:"blue",name:"Blue Glow",bg:"#3985ff",price:50},
+  {id:"purple",name:"Purple Neon",bg:"#984dff",price:75},
+  {id:"mint",name:"Mint Aura",bg:"#32d6a0",price:90},
+  {id:"rose",name:"Rose Glow",bg:"#f06b9b",price:90},
+  {id:"ruby",name:"Ruby",bg:"#e0334f",price:100},
+  {id:"silver",name:"Silver Ring",bg:"linear-gradient(135deg,#f4f6fb,#9aa3b5,#eef1f7)",price:110},
+  {id:"gold",name:"Golden Star",bg:"linear-gradient(135deg,#ffe58a,#d89b1c,#fff1b8)",price:120},
+  {id:"sunset",name:"Sunset",bg:"linear-gradient(135deg,#ffb347,#ff5e62,#c2399a)",price:140},
+  {id:"ocean",name:"Ocean Wave",bg:"linear-gradient(135deg,#00d2ff,#1a6dff,#00c9a7)",price:140},
+  {id:"forest",name:"Forest",bg:"linear-gradient(135deg,#a8e063,#2e8b57,#145a32)",price:140},
+  {id:"obsidian",name:"Obsidian",bg:"linear-gradient(135deg,#55556a,#0b0b10,#3a3a46)",price:160},
+  {id:"ember",name:"Ember",bg:"conic-gradient(#ff4d00,#ffb100,#ff2a68,#ff4d00)",price:180,anim:true},
+  {id:"frost",name:"Frost",bg:"conic-gradient(#e0f7ff,#7fd3ff,#b9a7ff,#e0f7ff)",price:180,anim:true},
+  {id:"galaxy",name:"Galaxy",bg:"conic-gradient(#1b1464,#6a3de8,#e84393,#00cec9,#1b1464)",price:220,anim:true},
+  {id:"rainbow",name:"Rainbow",bg:"conic-gradient(#ff3b3b,#ffb02e,#ffe83b,#3bd16f,#3b9dff,#9b5bff,#ff3b3b)",price:250,anim:true},
+  {id:"onplus-prism",name:"OnPlus Prism",bg:"conic-gradient(#ffd65a,#ff8bd8,#7cc4ff,#ffd65a)",price:0,plusOnly:true,anim:true},
+  {id:"onplus-crown",name:"OnPlus Crown",bg:"linear-gradient(135deg,#fff3b0,#e5a823,#fff3b0)",price:0,plusOnly:true}
+];
+const frameFor=p=>p?._frame||FRAME_CATALOG.find(f=>f.id===p?.selectedFrame)||null;
+
+function avatarHTML(p,size="",uid=""){
+  const a=validAvatar(p?.avatarDesign), thumb=a?avatarThumb(a):"";
+  let inner;
+  if(thumb)inner=`<img class="avatar ${size} avatar-3d" src="${thumb}" alt="">`;
+  else{
+    const photo=safeMediaURL(p?.photoURL);
+    inner=photo?`<img class="avatar ${size}" src="${safe(photo)}" alt="" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'">`:`<div class="avatar ${size}">${safe(initials(p?.displayName||p?.username||"P"))}</div>`;
+  }
+  const f=frameFor(p);
+  return `<span class="pfp ${f?"framed":""} ${f?.anim?"anim":""} ${uid?"pfp-link":""}" ${f?`style="--f:${safe(f.bg)}"`:""} ${uid?plink(uid)+' title="View profile"':""}>${inner}</span>`;
+}
+const isPlusP=p=>p?.plus===true||p?.plusMember===true||p?.role==="plus"||Number(p?.plusUntil||0)>Date.now();
+const isPlus=()=>isPlusP(myProfile);
+function rankBadge(p){
+  if(!p)return "";
+  if(p.role==="owner")return `<span class="badge creator">${I("crown")} Owner</span>`;
+  if(isPlusP(p))return `<span class="badge plus">${I("star","fill")} OnPlus</span>`;
+  if(p.verified===true||p.role==="verified")return `<span class="badge verified">${I("check")} Verified</span>`;
+  if(p.role==="co-owner")return '<span class="badge creator">Co-Owner</span>';
+  if(p.role==="dev")return '<span class="badge creator">Developer</span>';
+  if(p.role==="admin")return '<span class="badge">Admin</span>';
+  if(p.role==="mod")return '<span class="badge">Mod</span>';
+  return "";
+}
+const badgeData=p=>({plus:isPlusP(p),verified:p?.verified===true||p?.role==="verified",role:p?.role||"member"});
+const authorSnapshot=()=>({authorId:me.uid,authorName:myProfile.displayName,authorUsername:myProfile.username,authorPhoto:myProfile.photoURL||"",authorAvatar:myProfile.avatarDesign||null,authorFrame:myProfile.selectedFrame||"",authorBadges:badgeData(myProfile)});
+// Short profile snapshot for comments/messages (skips uploaded photos to keep documents small)
+const liteSnapshot=()=>({photo:String(myProfile.photoURL||"").startsWith("data:")?"":(myProfile.photoURL||""),avatar:myProfile.avatarDesign||null,frame:myProfile.selectedFrame||""});
+
+/* ---------- Pages ---------- */
+function showPage(page){
+  const btn=document.querySelector(`#nav button[data-page="${page}"]`);
+  if(btn?.classList.contains("acct-only")&&isGuest()){requireAccount();return}
+  if(page!=="public-profile")lastPage=page;
+  document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
+  $("page-"+page)?.classList.remove("hidden");
+  document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+  if(!me)return;
+  if(page==="stories")loadStories();
+  if(page==="groups")loadGroups();
+  if(page==="shop")renderShop();
+  if(page==="achievements")loadAchievements();
+  if(page==="creator")loadCreatorDashboard();
+  if(page==="notifications")loadNotifications();
+  if(page==="avatar-studio"){initStudio();if(studio&&!studio.model)updateStudioModel()}
+  if(page==="settings"){renderThemeChoices();$("allowFriendRequests").checked=myProfile?.settings?.allowFriendRequests!==false;$("showOnlineStatus").checked=myProfile?.settings?.showOnlineStatus!==false}
+}
+document.querySelectorAll("#nav button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+document.querySelectorAll("[data-page-jump]").forEach(b=>b.onclick=()=>showPage(b.dataset.pageJump));
+$("backFromPublic").onclick=()=>showPage(lastPage||"home");
+
+// Clicking any profile picture or name opens that profile
+function openProfile(uid){if(!uid)return;hideModal();if(me&&uid===me.uid&&!isGuest()){showPage("profile");return}openPublicProfile(uid)}
+document.addEventListener("click",e=>{
+  const pf=e.target.closest("[data-profile]");if(pf){e.preventDefault();openProfile(pf.dataset.profile);return}
+  const z=e.target.closest("[data-zoom]");if(z){showModal(`<img class="zoom-img" src="${safe(z.getAttribute("src"))}" alt="">`);return}
+  if(e.target.closest("[data-need-account]"))requireAccount();
+});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches?.("[data-profile]"))openProfile(e.target.dataset.profile)});
+
+/* ---------- Startup menu & sign-in ---------- */
+function friendlyError(e){
+  const map={
+    "auth/unauthorized-domain":"This website domain is not authorized in Firebase Authentication.",
+    "auth/popup-blocked":"The sign-in popup was blocked. Allow popups and try again.",
+    "auth/popup-closed-by-user":"The sign-in window was closed before finishing.",
+    "auth/cancelled-popup-request":"Sign-in was cancelled.",
+    "auth/operation-not-allowed":"This sign-in method isn't turned on in Firebase Authentication yet.",
+    "auth/admin-restricted-operation":"Guest access isn't turned on in Firebase Authentication yet.",
+    "auth/invalid-credential":"Email or password is incorrect.",
+    "auth/wrong-password":"Email or password is incorrect.",
+    "auth/user-not-found":"No account found with that email.",
+    "auth/email-already-in-use":"An account with that email already exists. Try signing in.",
+    "auth/weak-password":"Password must be at least 6 characters.",
+    "auth/invalid-email":"Enter a valid email address.",
+    "auth/missing-password":"Enter your password.",
+    "auth/too-many-requests":"Too many attempts. Wait a moment and try again.",
+    "auth/network-request-failed":"Network error. Check your connection.",
+    "auth/account-exists-with-different-credential":"This email is already linked to another sign-in method. Use that method instead.",
+    "permission-denied":"Firestore permissions blocked this action. Check your Firestore rules."
+  };
+  return map[e?.code]||e?.message||"Something went wrong.";
+}
+function showStart(fromApp=false){$("startMenu").classList.remove("hidden");$("startClose").classList.toggle("hidden",!(fromApp&&isGuest()));emailView(false)}
+function hideStart(){$("startMenu").classList.add("hidden");say("startMessage","")}
+function requireAccount(msg){
+  if(me&&!me.isAnonymous&&myProfile)return true;
+  showStart(true);say("startMessage",msg||"Sign in or create an account to do that.");return false;
+}
+async function providerSignIn(provider){
+  say("startMessage","Opening sign-in…");
+  try{await signInWithPopup(auth,provider)}
+  catch(e){
+    if(e.code==="auth/popup-blocked"||e.code==="auth/operation-not-supported-in-this-environment"){try{await signInWithRedirect(auth,provider)}catch(err){say("startMessage",friendlyError(err),"error")}return}
+    say("startMessage",friendlyError(e),"error");
+  }
+}
+$("googleBtn").onclick=()=>{const p=new GoogleAuthProvider();p.setCustomParameters({prompt:"select_account"});providerSignIn(p)};
+getRedirectResult(auth).catch(e=>say("startMessage",friendlyError(e),"error"));
+
+let emailMode="signin", pendingName="";
+function emailView(on){$("startButtons").classList.toggle("hidden",on);$("emailForm").classList.toggle("hidden",!on)}
+function setEmailMode(m){
+  emailMode=m;const up=m==="signup";
+  $("emailTitle").textContent=up?"Create your account":"Sign in with email";
+  $("emailName").classList.toggle("hidden",!up);
+  $("emailSubmit").textContent=up?"Create account":"Sign in";
+  $("emailModeToggle").textContent=up?"I already have an account":"Create an account";
+  $("emailPass").autocomplete=up?"new-password":"current-password";
+}
+$("emailBtn").onclick=()=>{emailView(true);setEmailMode("signin");say("startMessage","");$("emailAddr").focus()};
+$("emailBack").onclick=()=>{emailView(false);say("startMessage","")};
+$("emailModeToggle").onclick=e=>{e.preventDefault();setEmailMode(emailMode==="signup"?"signin":"signup")};
+$("forgotPass").onclick=async e=>{
+  e.preventDefault();const em=$("emailAddr").value.trim();
+  if(!em)return say("startMessage","Enter your email first, then tap Forgot password.","error");
+  try{await sendPasswordResetEmail(auth,em);say("startMessage","Password reset email sent. Check your inbox.","success")}catch(err){say("startMessage",friendlyError(err),"error")}
+};
+$("emailForm").onsubmit=async e=>{
+  e.preventDefault();
+  const em=$("emailAddr").value.trim(),pw=$("emailPass").value;
+  if(!em||!pw)return say("startMessage","Enter your email and password.","error");
+  $("emailSubmit").disabled=true;say("startMessage",emailMode==="signup"?"Creating your account…":"Signing in…");
+  try{
+    if(emailMode==="signup"){
+      const name=$("emailName").value.trim();
+      if(!name){$("emailSubmit").disabled=false;return say("startMessage","Enter a display name.","error")}
+      pendingName=name;
+      const cred=await createUserWithEmailAndPassword(auth,em,pw);
+      await updateProfile(cred.user,{displayName:name}).catch(()=>{});
+      sendEmailVerification(cred.user).catch(()=>{});
+    }else await signInWithEmailAndPassword(auth,em,pw);
+  }catch(err){say("startMessage",friendlyError(err),"error")}
+  finally{$("emailSubmit").disabled=false}
+};
+$("guestBtn").onclick=async()=>{
+  if(isGuest()){hideStart();return}
+  try{say("startMessage","Opening MultyZaul as a guest…");await signInAnonymously(auth)}catch(e){say("startMessage",friendlyError(e),"error")}
+};
+$("startClose").onclick=hideStart;
+$("signInBtn").onclick=()=>showStart(true);
+$("signOutBtn").onclick=()=>signOut(auth);
+
+/* ---------- Age gate ---------- */
+function calculateAgeFromBirthday(value){
+  if(!value)return null;const dob=new Date(value+"T00:00:00");if(Number.isNaN(dob.getTime()))return null;
+  const now=new Date();let age=now.getFullYear()-dob.getFullYear();const m=now.getMonth()-dob.getMonth();
+  if(m<0||(m===0&&now.getDate()<dob.getDate()))age--;return age;
+}
+function showAgeGate(){$("ageGate").classList.remove("hidden");$("app").classList.add("hidden")}
+function hideAgeGate(){$("ageGate").classList.add("hidden");$("app").classList.remove("hidden")}
+$("verifyAgeBtn").onclick=async()=>{
+  const age=calculateAgeFromBirthday($("birthDate").value);
+  if(age===null)return say("ageGateMessage","Please enter your birthday.","error");
+  if(age<7){window.location.href="../OnLineKids/";return}
+  if(isGuest()){lsSet("divline_age_ok","1");hideAgeGate();return}
+  try{await setDoc(doc(db,"users",me.uid),{ageVerified:true},{merge:true});myProfile={...myProfile,ageVerified:true};hideAgeGate()}
+  catch(e){say("ageGateMessage",friendlyError(e),"error")}
+};
+
+/* ---------- Auth state ---------- */
+let firstAuth=true;
+onAuthStateChanged(auth,async user=>{
+  me=user;
+  if(firstAuth){firstAuth=false;$("splash").classList.add("fade");setTimeout(()=>$("splash").remove(),500)}
+  stopListeners();
+  if(moderationUnsub)moderationUnsub();if(siteUnsub)siteUnsub();moderationUnsub=siteUnsub=null;
+  document.body.classList.toggle("guest",!!user?.isAnonymous);
+  if(!user){
+    myProfile=null;$("app").classList.add("hidden");$("ageGate").classList.add("hidden");
+    $("status").textContent="";$("userMini").textContent="";$("signInBtn").classList.add("hidden");$("signOutBtn").classList.add("hidden");
+    showStart(false);return;
+  }
+  hideStart();
+  $("signInBtn").classList.toggle("hidden",!user.isAnonymous);
+  $("signOutBtn").classList.toggle("hidden",user.isAnonymous);
+  $("guestBanner").classList.toggle("hidden",!user.isAnonymous);
+  try{
+    if(user.isAnonymous){
+      myProfile={uid:user.uid,displayName:"Guest",username:"guest",guest:true};
+      $("status").textContent="Guest";$("userMini").textContent="";
+    }else{
+      $("status").textContent="Signed in";$("userMini").textContent=user.displayName||pendingName||user.email||"";
+      const uref=doc(db,"users",user.uid),snap=await getDoc(uref);
+      if(!snap.exists()){
+        const name=user.displayName||pendingName||(user.email?user.email.split("@")[0]:"New user");
+        myProfile={uid:user.uid,displayName:name,username:"user_"+user.uid.slice(0,6).toLowerCase(),bio:"",photoURL:user.photoURL||"",bannerURL:"",email:user.email||"",createdAt:serverTimestamp()};
+        await setDoc(uref,myProfile);
+      }else{
+        myProfile={uid:user.uid,...snap.data()};
+        if(!myProfile.photoURL&&user.photoURL){myProfile.photoURL=user.photoURL;await setDoc(uref,{photoURL:user.photoURL},{merge:true})}
+      }
+      pendingName="";
+      if(isOwner()&&myProfile.role!=="owner"){myProfile={...myProfile,role:"owner"};await setDoc(uref,{role:"owner"},{merge:true})}
+      if(THEMES[myProfile.appTheme])applyTheme(myProfile.appTheme);
+      draftAvatar=normAvatar({...DEFAULT_AVATAR,...(myProfile.avatarDesign||{})});
+      applyProfileTheme();await ensureStarterCrystals();renderOwnProfile();renderAvatarStudio();
+      startSecurityListeners();
+    }
+  }catch(e){console.error(e);say("postMessage",friendlyError(e),"error")}
+  startSiteListener();startListeners();loadStories();if(!user.isAnonymous)loadGroups();
+  const ageOk=user.isAnonymous?lsGet("divline_age_ok")==="1":myProfile?.ageVerified===true;
+  ageOk?hideAgeGate():showAgeGate();
+  $("adminNav").classList.toggle("hidden",!canAdmin());
+  $("adminIdentity").textContent=isOwner()?"Owner account verified by Firebase UID.":"Your role: "+roleOf();
+  if(isGuest()&&document.querySelector("#nav button.active")?.classList.contains("acct-only"))showPage("home");
+});
+
+function startSecurityListeners(){
+  moderationUnsub=onSnapshot(doc(db,"users",me.uid),snap=>{
+    if(!snap.exists())return;
+    const mod=snap.data().moderation||{};
+    if(mod.banned&&!isOwner()){alert("This MultyZaul account has been banned.");signOut(auth);return}
+    if(mod.timeoutUntil&&Number(mod.timeoutUntil)>Date.now()&&!isOwner()){alert("Your account is timed out until "+new Date(Number(mod.timeoutUntil)).toLocaleString()+".");signOut(auth)}
+    if(mod.kickAt&&Number(mod.kickAt)>Number(sessionStorage.getItem("online_last_kick")||0)&&!isOwner()){sessionStorage.setItem("online_last_kick",String(mod.kickAt));alert("You have been kicked from MultyZaul.");signOut(auth)}
+  },err=>console.warn(err));
+}
+function startSiteListener(){
+  siteUnsub=onSnapshot(doc(db,"siteControl","global"),snap=>{
+    const data=snap.exists()?snap.data():{};let overlay=$("maintenanceNotice");
+    if(data.shutdown&&!isOwner()){
+      if(!overlay){overlay=document.createElement("div");overlay.id="maintenanceNotice";overlay.className="card";overlay.style="position:fixed;inset:12px;z-index:9999;display:grid;place-content:center;text-align:center;background:var(--bg)";overlay.innerHTML="<h1>MultyZaul is temporarily unavailable</h1><p class='muted'>The team has temporarily closed the website. Please try again later.</p>";document.body.appendChild(overlay)}
+    }else if(overlay)overlay.remove();
+  },err=>console.warn(err));
+}
+
+/* ---------- Admin ---------- */
+async function runAdminCommand(){
+  const raw=$("adminCommand").value.trim(),parts=raw.split(/\s+/),cmd=parts.map(x=>x.toLowerCase());
+  if(!canAdmin())return say("adminMessage","You don't have permission to use admin commands.","error");
+  if(!raw)return say("adminMessage","Enter a command first.","error");
+  try{
+    if(cmd[0]==="shutdown"&&cmd[1]==="web"){
+      if(!isOwner())return say("adminMessage","Only the owner can shut down or reopen the website.","error");
+      const current=await getDoc(doc(db,"siteControl","global"));const shutting=!(current.exists()&&current.data().shutdown);
+      await setDoc(doc(db,"siteControl","global"),{shutdown:shutting,updatedAt:serverTimestamp(),updatedBy:me.uid},{merge:true});
+      return say("adminMessage",shutting?"Website shutdown enabled. Run 'shutdown web' again to reopen it.":"Website reopened.","success");
+    }
+    let action=cmd[0],role=null,username="",amount=0;
+    if(action==="give"){
+      if(cmd[1]==="xp"&&cmd[2]==="member"){username=parts[3]||"";amount=Number(parts[4]);action="xp"}
+      else{const two=(cmd[1]==="co"&&cmd[2]==="owner")||(cmd[1]==="dev"&&cmd[2]==="rank");role=cmd.slice(1,two?3:2).join("-");username=parts[two?3:2]||"";action="give-role"}
+    }else username=parts[1]||"";
+    if(!username)return say("adminMessage","Add a username to the command.","error");
+    if(!isOwner()&&["give-role","xp"].includes(action))return say("adminMessage","Only the owner can change ranks or grant XP.","error");
+    const found=await getDocs(query(collection(db,"users"),where("username","==",username.toLowerCase()),limit(1)));
+    if(found.empty)return say("adminMessage","That username was not found.","error");
+    const target=found.docs[0],targetUid=target.id,targetData=target.data();
+    if(targetUid===OWNER_UID)return say("adminMessage","The owner account cannot be changed or moderated.","error");
+    if(action==="give-role"){
+      const roleMap={"admin":"admin","mod":"mod","verified":"verified","co-owner":"co-owner","dev-rank":"dev"};
+      if(!roleMap[role])return say("adminMessage","Unknown rank. Check the command list.","error");
+      await setDoc(doc(db,"users",targetUid),{role:roleMap[role],verified:role==="verified"||targetData.verified===true},{merge:true});
+    }else if(action==="xp"){
+      if(!Number.isSafeInteger(amount)||amount<1||amount>1000000)return say("adminMessage","Enter a positive whole XP amount (1–1,000,000).","error");
+      await setDoc(doc(db,"users",targetUid),{xp:Math.max(0,Number(targetData.xp)||0)+amount},{merge:true});
+    }else if(["ban","kick","timeout"].includes(action)){
+      const base={...(targetData.moderation||{}),updatedBy:me.uid};
+      if(action==="ban")await setDoc(doc(db,"users",targetUid),{moderation:{...base,banned:true,updatedAt:Date.now()}},{merge:true});
+      if(action==="kick")await setDoc(doc(db,"users",targetUid),{moderation:{...base,kickAt:Date.now()}},{merge:true});
+      if(action==="timeout")await setDoc(doc(db,"users",targetUid),{moderation:{...base,timeoutUntil:Date.now()+10*60*1000}},{merge:true});
+    }else return say("adminMessage","Unknown command. Check the command list.","error");
+    await addDoc(collection(db,"adminActions"),{actorUid:me.uid,actorUsername:myProfile.username,targetUid,targetUsername:targetData.username||username,action,role:role||null,amount:amount||null,createdAt:serverTimestamp()});
+    say("adminMessage","Command completed for @"+(targetData.username||username)+".","success");$("adminCommand").value="";
+  }catch(e){say("adminMessage",friendlyError(e),"error")}
+}
+$("runAdminCommand").onclick=runAdminCommand;
+$("adminCommand").addEventListener("keydown",e=>{if(e.key==="Enter")runAdminCommand()});
+
+/* ---------- Listeners ---------- */
+function stopListeners(){[feedUnsub,shortsUnsub,friendsUnsub,requestsUnsub,chatUnsub,notificationsUnsub,groupUnsub].forEach(f=>f&&f());feedUnsub=shortsUnsub=friendsUnsub=requestsUnsub=chatUnsub=notificationsUnsub=groupUnsub=null}
+function renderFeeds(){renderPosts("feed",allPosts.slice(0,20));renderPosts("discoverFeed",allPosts.slice(0,postsPageSize))}
+function startListeners(){
+  stopListeners();
+  feedUnsub=onSnapshot(query(collection(db,"posts"),orderBy("createdAt","desc"),limit(100)),s=>{allPosts=s.docs.map(d=>({id:d.id,...d.data()}));renderFeeds()},err=>{console.warn(err);$("feed").innerHTML=`<div class="card muted">${safe(friendlyError(err))}</div>`});
+  shortsUnsub=onSnapshot(query(collection(db,"shorts"),orderBy("createdAt","desc"),limit(40)),s=>{$("shortsList").innerHTML=s.docs.map(d=>renderShort(d.data())).join("")||"<p class='muted'>No Shorts yet.</p>"},err=>console.warn(err));
+  renderSide();
+  if(isGuest())return;
+  friendsUnsub=onSnapshot(collection(db,"users",me.uid,"friends"),s=>{
+    const arr=s.docs.map(d=>({id:d.id,...d.data()}));
+    $("friendsList").innerHTML=arr.length?arr.map(f=>`<div class="list-item row">${avatarHTML(f,"",f.uid||f.id)}<div style="flex:1"><b class="name-link" ${plink(f.uid||f.id)}>${safe(f.displayName||f.username)}</b><div class="small">@${safe(f.username||"")}</div></div><button class="secondary" data-chat-user="${safe(f.username||"")}" data-icon-inline="chat">${I("chat")} Message</button></div>`).join(""):"<p class='muted'>No friends yet. Find people in Discover.</p>";
+    $("friendsList").querySelectorAll("[data-chat-user]").forEach(b=>b.onclick=()=>{showPage("messages");$("messageUser").value=b.dataset.chatUser;openChat()});
+  },err=>console.warn(err));
+  notificationsUnsub=onSnapshot(query(collection(db,"users",me.uid,"notifications"),orderBy("createdAt","desc"),limit(50)),s=>renderNotifications(s.docs.map(d=>d.data())),err=>console.warn(err));
+  requestsUnsub=onSnapshot(collection(db,"users",me.uid,"requests"),s=>{
+    $("requests").innerHTML=s.empty?"<p class='muted'>No new requests.</p>":s.docs.map(d=>{const r=d.data();return `<div class="list-item row">${avatarHTML(r,"",d.id)}<div style="flex:1"><b class="name-link" ${plink(d.id)}>${safe(r.displayName||r.username)}</b> <span class="small">@${safe(r.username||"")}</span></div><button data-accept="${d.id}">Accept</button><button class="secondary" data-decline="${d.id}">Decline</button></div>`}).join("");
+    $("requests").querySelectorAll("[data-accept]").forEach(b=>b.onclick=()=>acceptFriend(b.dataset.accept));
+    $("requests").querySelectorAll("[data-decline]").forEach(b=>b.onclick=()=>deleteDoc(doc(db,"users",me.uid,"requests",b.dataset.decline)));
+  },err=>console.warn(err));
+}
+function renderSide(){
+  if(isGuest()){$("sideUser").innerHTML=`<p>You're browsing as a guest.</p><button data-need-account>Create account or sign in</button>`;return}
+  $("sideUser").innerHTML=`<div class="row">${avatarHTML(myProfile,"",me.uid)}<div><b class="name-link" ${plink(me.uid)}>${safe(myProfile.displayName)}</b><div class="small">@${safe(myProfile.username)}</div></div></div>`;
+}
+function refreshMe(){renderOwnProfile();renderSide();if(!$("page-shop").classList.contains("hidden"))renderShop()}
+
+function timeAgo(ts){
+  const d=ts?.toDate?ts.toDate():new Date(Number(ts)||Date.now());const s=Math.max(1,Math.floor((Date.now()-d.getTime())/1000));
+  if(s<60)return s+"s";if(s<3600)return Math.floor(s/60)+"m";if(s<86400)return Math.floor(s/3600)+"h";if(s<604800)return Math.floor(s/86400)+"d";
+  return d.toLocaleDateString();
+}
+const extractTags=(text="")=>[...new Set((text.match(/#[a-z0-9_]+/gi)||[]).map(x=>x.toLowerCase()))];
+function notify(uid,type,text,extra={}){
+  if(!uid||uid===me?.uid)return Promise.resolve();
+  return addDoc(collection(db,"users",uid,"notifications"),{type,text,read:false,createdAt:serverTimestamp(),fromUid:me?.uid||"",...extra}).catch(()=>{});
+}
+async function toggleFollow(uid){
+  if(!uid||uid===me.uid)return;
+  const followingRef=doc(db,"users",me.uid,"following",uid),followerRef=doc(db,"users",uid,"followers",me.uid);
+  if((await getDoc(followingRef)).exists()){await deleteDoc(followingRef);await deleteDoc(followerRef)}
+  else{await setDoc(followingRef,{uid,createdAt:serverTimestamp()});await setDoc(followerRef,{uid:me.uid,createdAt:serverTimestamp()});await notify(uid,"follow",`${myProfile.displayName} followed you.`,{fromName:myProfile.displayName})}
+}
+async function isFollowing(uid){try{return (await getDoc(doc(db,"users",me.uid,"following",uid))).exists()}catch{return false}}
+async function toggleSavePost(id){const ref=doc(db,"users",me.uid,"savedPosts",id),s=await getDoc(ref);if(s.exists()){await deleteDoc(ref);return false}await setDoc(ref,{postId:id,createdAt:serverTimestamp()});return true}
+async function repostPost(p){
+  const imgs=[...(Array.isArray(p.images)?p.images:[]),...(p.imageURL?[p.imageURL]:[])];
+  await addDoc(collection(db,"posts"),{...authorSnapshot(),text:"",images:[],imageURL:"",likes:[],comments:[],createdAt:serverTimestamp(),
+    repostOf:{id:p.id,authorId:p.authorId||"",authorName:p.authorName||"MultyZaul user",text:p.text||"",imageURL:imgs[0]||"",video:p.video||null}});
+  await notify(p.authorId,"repost",`${myProfile.displayName} reposted your post.`,{postId:p.id});
+}
+async function reportContent(kind,id){
+  if(!requireAccount("Sign in to report content."))return;
+  const reason=prompt("Why are you reporting this? (spam, harassment, inappropriate, other)");if(!reason)return;
+  await addDoc(collection(db,"reports"),{kind,id,reason,reporterUid:me.uid,reporterUsername:myProfile.username,status:"open",createdAt:serverTimestamp()});
+  alert("Report submitted. Thank you for helping keep MultyZaul safe.");
+}
+async function blockUser(uid){if(!uid||uid===me.uid)return;await setDoc(doc(db,"users",me.uid,"blocked",uid),{uid,createdAt:serverTimestamp()});alert("User blocked.")}
+
+/* ---------- Creator & notifications ---------- */
+async function loadCreatorDashboard(){
+  if(isGuest())return;
+  const posts=(await getDocs(query(collection(db,"posts"),where("authorId","==",me.uid),limit(100)))).docs.map(d=>({id:d.id,...d.data()}));
+  const shorts=(await getDocs(query(collection(db,"shorts"),where("uid","==",me.uid),limit(100)))).docs;
+  const likes=posts.reduce((n,p)=>n+(p.likes?.length||0),0);
+  const followers=(await getDocs(collection(db,"users",me.uid,"followers"))).size;
+  $("creatorStats").innerHTML=[["Posts",posts.length],["Shorts",shorts.length],["Likes",likes],["Followers",followers]].map(([a,b])=>`<div class="stat"><b>${b}</b><span>${a}</span></div>`).join("");
+  const top=[...posts].sort((a,b)=>((b.likes?.length||0)+(b.comments?.length||0))-((a.likes?.length||0)+(a.comments?.length||0))).slice(0,5);
+  $("creatorTopPosts").innerHTML=top.length?top.map(p=>`<div class="list-item"><b>${safe((p.text||(p.poll?"Poll":p.video?"Video post":"Photo post")).slice(0,80))}</b><div class="small">${I("heart")} ${p.likes?.length||0} · ${I("comment")} ${p.comments?.length||0} · ${timeAgo(p.createdAt)}</div></div>`).join(""):"<p class='muted'>Publish your first post to see analytics.</p>";
+}
+function renderNotifications(arr){
+  const unread=arr.filter(x=>!x.read).length;
+  $("notifyBadge").textContent=unread;$("notifyBadge").classList.toggle("hidden",unread===0);
+  $("notificationsList").innerHTML=arr.length?arr.map(n=>`<div class="list-item ${n.read?"":"notice"}"><b ${n.fromUid?`class="name-link" ${plink(n.fromUid)}`:""}>${safe(n.text||"Notification")}</b><div class="small">${timeAgo(n.createdAt)}</div></div>`).join(""):"<p class='muted'>No notifications yet.</p>";
+}
+async function loadNotifications(){
+  if(isGuest())return;
+  const snap=await getDocs(query(collection(db,"users",me.uid,"notifications"),orderBy("createdAt","desc"),limit(50)));
+  renderNotifications(snap.docs.map(d=>d.data()));
+}
+$("markNotificationsRead").onclick=async()=>{const s=await getDocs(query(collection(db,"users",me.uid,"notifications"),limit(50)));await Promise.all(s.docs.map(d=>updateDoc(d.ref,{read:true})));loadNotifications()};
+
+/* ---------- Posts ---------- */
+function youtubeEmbedURL(raw){
+  try{const u=new URL(raw);let id="";
+    if(u.hostname==="youtu.be")id=u.pathname.slice(1);
+    else if(u.hostname.includes("youtube.com")){if(u.pathname.startsWith("/shorts/")||u.pathname.startsWith("/embed/"))id=u.pathname.split("/")[2]||"";else id=u.searchParams.get("v")||""}
+    return /^[A-Za-z0-9_-]{11}$/.test(id)?"https://www.youtube-nocookie.com/embed/"+id+"?playsinline=1":"";
+  }catch{return ""}
+}
+function videoHTML(raw){
+  const url=safeLinkURL(raw);if(!url)return "";const embed=youtubeEmbedURL(url);
+  return `<div class="video-wrap">${embed?`<iframe src="${safe(embed)}" title="Video" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>`:`<video src="${safe(url)}" controls playsinline preload="metadata"></video>`}</div>`;
+}
+function mediaHTML(list){
+  const imgs=list.map(safeMediaURL).filter(Boolean).slice(0,4);if(!imgs.length)return "";
+  return `<div class="media-grid n${imgs.length}">${imgs.map(src=>`<img src="${safe(src)}" alt="Post image" loading="lazy" data-zoom>`).join("")}</div>`;
+}
+function pollHTML(p){
+  const poll=p.poll;if(!poll||!Array.isArray(poll.options)||poll.options.length<2)return "";
+  const votes=p.pollVotes||{},counts=poll.options.map(()=>0);
+  Object.values(votes).forEach(v=>{if(counts[v]!==undefined)counts[v]++});
+  const total=counts.reduce((a,b)=>a+b,0),mine=me?votes[me.uid]:undefined,voted=mine!==undefined;
+  return `<div class="poll">${poll.question?`<b>${safe(poll.question)}</b>`:""}${poll.options.map((o,i)=>{const pct=total?Math.round(counts[i]/total*100):0;return `<button class="poll-opt ${mine===i?"mine":""}" data-vote="${p.id}" data-idx="${i}"><span class="poll-fill" style="width:${voted?pct:0}%"></span><span class="poll-label">${mine===i?I("check")+" ":""}${safe(o)}</span>${voted?`<span class="poll-pct">${pct}%</span>`:""}</button>`}).join("")}<div class="small">${total} vote${total===1?"":"s"}${voted?" · Tap another option to change your vote":""}</div></div>`;
+}
+function renderPosts(target,posts){
+  const el=$(target);if(!el)return;
+  const drafts={};el.querySelectorAll("[id^='comment-input-']").forEach(i=>{if(i.value)drafts[i.id]=i.value});
+  posts.forEach(p=>postIndex.set(p.id,p));
+  el.innerHTML=posts.length?posts.map(p=>postHTML(p,target)).join(""):"<div class='card muted'>No posts yet. Be the first to share something!</div>";
+  Object.entries(drafts).forEach(([id,v])=>{const i=$(id);if(i)i.value=v});
+  wirePostActions(el);
+}
+function postHTML(p,scope=""){
+  const uid=me?.uid,liked=(p.likes||[]).includes(uid),r=p.repostOf,key=scope+"-"+p.id;
+  const author={displayName:p.authorName,photoURL:p.authorPhoto,avatarDesign:p.authorAvatar,selectedFrame:p.authorFrame};
+  const imgs=[...(Array.isArray(p.images)?p.images:[]),...(p.imageURL?[p.imageURL]:[])];
+  const mine=p.authorId===uid&&!isGuest();
+  return `<article class="card">
+    <div class="row">${avatarHTML(author,"",p.authorId)}
+      <div style="flex:1"><div class="post-meta"><b class="name-link" ${plink(p.authorId)}>${safe(p.authorName||"MultyZaul user")}</b>${rankBadge(p.authorBadges)}</div>
+      <div class="small">@${safe(p.authorUsername||"user")} · ${timeAgo(p.createdAt)}</div></div>
+      ${mine?`<button class="secondary icon-btn" data-delete="${p.id}" title="Delete post">${I("trash")}</button>`:`<button class="secondary icon-btn" data-report="${p.id}" title="Report post">${I("flag")}</button>`}
+    </div>
+    ${p.text?`<div class="post">${safe(p.text).replace(/(#[a-z0-9_]+)/gi,'<span class="tag">$1</span>')}</div>`:""}
+    ${mediaHTML(imgs)}
+    ${p.video?.url?videoHTML(p.video.url):""}
+    ${pollHTML(p)}
+    ${r?`<div class="repost"><div class="small">${I("repost")} Reposted from <span class="name-link" ${plink(r.authorId)}>${safe(r.authorName)}</span></div>${r.text?`<div class="post">${safe(r.text)}</div>`:""}${mediaHTML(r.imageURL?[r.imageURL]:[])}${r.video?.url?videoHTML(r.video.url):""}</div>`:""}
+    <div class="post-actions">
+      <button class="secondary ${liked?"liked":""}" data-like="${p.id}">${I("heart",liked?"fill":"")} ${p.likes?.length||0}</button>
+      <button class="secondary" data-comments="${key}">${I("comment")} ${p.comments?.length||0}</button>
+      <button class="secondary" data-repost="${p.id}">${I("repost")} Repost</button>
+      <button class="secondary" data-save="${p.id}">${I("bookmark")} Save</button>
+      <button class="secondary" data-share="${p.id}">${I("share")} Share</button>
+    </div>
+    <div id="comments-${key}" class="${openComments.has(key)?"":"hidden"}">
+      ${(p.comments||[]).map(c=>`<div class="comment row top">${avatarHTML({displayName:c.name,photoURL:c.photo,avatarDesign:c.avatar,selectedFrame:c.frame},"sm",c.uid)}<div style="min-width:0"><b class="name-link" ${plink(c.uid)}>${safe(c.name||"User")}</b><div style="overflow-wrap:anywhere">${safe(c.text)}</div></div></div>`).join("")}
+      ${isGuest()?`<button class="secondary" data-need-account>Sign in to comment</button>`:`<div class="row"><input id="comment-input-${key}" placeholder="Write a comment…" maxlength="500"><button data-send-comment="${p.id}" data-key="${key}">Send</button></div>`}
+    </div>
+  </article>`;
+}
+function wirePostActions(root){
+  root.querySelectorAll("[data-like]").forEach(b=>b.onclick=()=>toggleLike(b.dataset.like));
+  root.querySelectorAll("[data-comments]").forEach(b=>b.onclick=()=>{const k=b.dataset.comments,open=$("comments-"+k).classList.toggle("hidden");open?openComments.delete(k):openComments.add(k)});
+  root.querySelectorAll("[data-send-comment]").forEach(b=>b.onclick=()=>addComment(b.dataset.sendComment,b.dataset.key));
+  root.querySelectorAll("[id^='comment-input-']").forEach(i=>i.addEventListener("keydown",e=>{if(e.key==="Enter")i.nextElementSibling?.click()}));
+  root.querySelectorAll("[data-delete]").forEach(b=>b.onclick=()=>deletePost(b.dataset.delete));
+  root.querySelectorAll("[data-vote]").forEach(b=>b.onclick=()=>votePoll(b.dataset.vote,Number(b.dataset.idx)));
+  root.querySelectorAll("[data-repost]").forEach(b=>b.onclick=async()=>{if(!requireAccount("Sign in to repost."))return;const p=postIndex.get(b.dataset.repost);if(p){await repostPost(p);b.innerHTML=I("check")+" Reposted"}});
+  root.querySelectorAll("[data-save]").forEach(b=>b.onclick=async()=>{if(!requireAccount("Sign in to save posts."))return;const saved=await toggleSavePost(b.dataset.save);b.innerHTML=I("bookmark",saved?"fill":"")+(saved?" Saved":" Save")});
+  root.querySelectorAll("[data-share]").forEach(b=>b.onclick=async()=>{const url=location.href.split("#")[0]+"#post-"+b.dataset.share;try{if(navigator.share)await navigator.share({title:"MultyZaul post",url});else{await navigator.clipboard?.writeText(url);alert("Post link copied.")}}catch{}});
+  root.querySelectorAll("[data-report]").forEach(b=>b.onclick=()=>reportContent("post",b.dataset.report));
+}
+async function toggleLike(id){
+  if(!requireAccount("Sign in to like posts."))return;
+  const r=doc(db,"posts",id),s=await getDoc(r);if(!s.exists())return;
+  let likes=s.data().likes||[];const was=likes.includes(me.uid);
+  likes=was?likes.filter(x=>x!==me.uid):[...likes,me.uid];
+  await updateDoc(r,{likes});
+  if(!was)await notify(s.data().authorId,"like",`${myProfile.displayName} liked your post.`,{postId:id});
+}
+async function votePoll(id,idx){
+  if(!requireAccount("Sign in to vote in polls."))return;
+  try{await updateDoc(doc(db,"posts",id),{["pollVotes."+me.uid]:idx})}catch(e){alert(friendlyError(e))}
+}
+async function addComment(id,key){
+  if(!requireAccount("Sign in to comment."))return;
+  const input=$("comment-input-"+key),text=input?.value.trim();if(!text)return;
+  const r=doc(db,"posts",id),s=await getDoc(r);if(!s.exists())return;
+  const comments=s.data().comments||[];
+  comments.push({uid:me.uid,name:myProfile.displayName,text,createdAt:Date.now(),...liteSnapshot()});
+  input.value="";openComments.add(key);
+  await updateDoc(r,{comments});
+  await notify(s.data().authorId,"comment",`${myProfile.displayName} commented on your post.`,{postId:id});
+}
+async function deletePost(id){if(!confirm("Delete this post?"))return;await deleteDoc(doc(db,"posts",id))}
+
+/* ---------- Composer: photos, video, poll ---------- */
+function loadImg(file){return new Promise((res,rej)=>{const url=URL.createObjectURL(file),img=new Image();img.onload=()=>{URL.revokeObjectURL(url);res(img)};img.onerror=()=>{URL.revokeObjectURL(url);rej(new Error("That file couldn't be read as an image."))};img.src=url})}
+// Resizes and compresses a picked photo so it fits in a Firestore document (no Firebase Storage needed)
+async function compressImage(file,{max=1080,maxH=max,budget=180000,crop=0}={}){
+  const img=await loadImg(file);
+  let sx=0,sy=0,sw=img.naturalWidth,sh=img.naturalHeight;
+  if(crop){if(sw/sh>crop){const nw=sh*crop;sx=(sw-nw)/2;sw=nw}else{const nh=sw/crop;sy=(sh-nh)/2;sh=nh}}
+  let scale=Math.min(1,max/sw,maxH/sh);
+  for(let attempt=0;attempt<6;attempt++){
+    const w=Math.max(1,Math.round(sw*scale)),h=Math.max(1,Math.round(sh*scale));
+    const c=document.createElement("canvas");c.width=w;c.height=h;const ctx=c.getContext("2d");
+    ctx.fillStyle="#fff";ctx.fillRect(0,0,w,h);ctx.drawImage(img,sx,sy,sw,sh,0,0,w,h);
+    for(const q of [.85,.75,.65,.55]){const d=c.toDataURL("image/jpeg",q);if(d.length<=budget)return d}
+    scale*=.75;
+  }
+  throw new Error("That image is too large.");
+}
+let draftImages=[],videoOn=false,pollOn=false;
+function renderAttachPreview(){
+  $("attachPreview").innerHTML=draftImages.map((src,i)=>`<div class="attach-thumb"><img src="${src}" alt=""><button data-rm-img="${i}" aria-label="Remove photo">${I("x")}</button></div>`).join("");
+  $("attachPreview").querySelectorAll("[data-rm-img]").forEach(b=>b.onclick=()=>{draftImages.splice(Number(b.dataset.rmImg),1);renderAttachPreview()});
+}
+$("postImages").onchange=async e=>{
+  const files=[...e.target.files];e.target.value="";
+  for(const f of files){
+    if(draftImages.length>=4){say("postMessage","You can attach up to 4 photos.","error");break}
+    if(!f.type.startsWith("image/"))continue;
+    try{say("postMessage","Preparing photo…");draftImages.push(await compressImage(f));say("postMessage","")}catch(err){say("postMessage",err.message,"error")}
+  }
+  renderAttachPreview();
+};
+function addPollOpt(){const box=$("pollOptions");if(box.children.length>=4)return;const i=document.createElement("input");i.maxLength=80;i.placeholder="Option "+(box.children.length+1);box.appendChild(i);$("addPollOption").disabled=box.children.length>=4}
+function clearVideo(){videoOn=false;$("videoBox").classList.add("hidden");$("postVideoURL").value=""}
+function clearPoll(){pollOn=false;$("pollBox").classList.add("hidden");$("pollOptions").innerHTML="";$("pollQuestion").value="";$("addPollOption").disabled=false}
+$("addVideo").onclick=()=>{videoOn=true;$("videoBox").classList.remove("hidden");$("postVideoURL").focus()};
+$("addPoll").onclick=()=>{pollOn=true;$("pollBox").classList.remove("hidden");if(!$("pollOptions").children.length){addPollOpt();addPollOpt()}};
+$("addPollOption").onclick=addPollOpt;
+document.querySelectorAll("[data-clear]").forEach(b=>b.onclick=()=>b.dataset.clear==="video"?clearVideo():clearPoll());
+$("publishPost").onclick=async()=>{
+  if(!requireAccount("Sign in to post."))return;
+  const text=$("postText").value.trim(),rawVideo=videoOn?$("postVideoURL").value.trim():"",videoURL=safeLinkURL(rawVideo);
+  if(rawVideo&&!videoURL)return say("postMessage","Video link must start with https://","error");
+  let poll=null;
+  if(pollOn){
+    const opts=[...$("pollOptions").querySelectorAll("input")].map(i=>i.value.trim()).filter(Boolean);
+    if(opts.length<2)return say("postMessage","Polls need at least 2 options.","error");
+    poll={question:$("pollQuestion").value.trim().slice(0,140),options:opts.slice(0,4)};
+  }
+  if(!text&&!draftImages.length&&!videoURL&&!poll)return say("postMessage","Write something or add a photo, video, or poll first.","error");
+  const btn=$("publishPost");btn.disabled=true;say("postMessage","Posting…");
+  try{
+    await addDoc(collection(db,"posts"),{...authorSnapshot(),text,images:draftImages,imageURL:"",video:videoURL?{url:videoURL}:null,poll,pollVotes:{},hashtags:extractTags(text),likes:[],comments:[],views:0,createdAt:serverTimestamp()});
+    $("postText").value="";draftImages=[];renderAttachPreview();clearVideo();clearPoll();
+    say("postMessage","Posted!","success");
+  }catch(e){say("postMessage",friendlyError(e),"error")}
+  finally{btn.disabled=false}
+};
+
+/* ---------- Search ---------- */
+async function runSearch(mode=lastSearchMode){
+  lastSearchMode=mode;const term=$("searchInput").value.trim().toLowerCase();
+  if(mode==="people"){
+    if(term.length<2){$("searchResults").innerHTML="<p class='muted'>Type at least 2 characters.</p>";return}
+    try{
+      const s=await getDocs(query(collection(db,"users"),limit(100)));
+      const found=s.docs.map(d=>({uid:d.id,...d.data()})).filter(u=>u.uid!==me.uid&&(`${u.displayName} ${u.username}`).toLowerCase().includes(term));
+      $("searchResults").innerHTML=found.length?found.map(u=>`<div class="list-item row">${avatarHTML(u,"",u.uid)}<div style="flex:1"><div class="post-meta"><b class="name-link" ${plink(u.uid)}>${safe(u.displayName)}</b>${rankBadge(u)}</div><div class="small">@${safe(u.username)}</div></div><button data-view-user="${u.uid}">View</button>${isGuest()?"":`<button class="secondary" data-add-friend="${u.uid}">Add friend</button>`}</div>`).join(""):"<p class='muted'>No people found.</p>";
+      $("searchResults").querySelectorAll("[data-view-user]").forEach(b=>b.onclick=()=>openProfile(b.dataset.viewUser));
+      $("searchResults").querySelectorAll("[data-add-friend]").forEach(b=>b.onclick=()=>sendFriendRequest(b.dataset.addFriend));
+    }catch(e){$("searchResults").innerHTML=`<p class="error">${safe(friendlyError(e))}</p>`}
+  }else{
+    let posts=allPosts;
+    if(mode==="posts"&&term)posts=posts.filter(p=>(p.text||"").toLowerCase().includes(term)||(p.hashtags||[]).includes(term.startsWith("#")?term:"#"+term));
+    if(mode==="trending")posts=[...posts].sort((a,b)=>((b.likes?.length||0)+(b.comments?.length||0))-((a.likes?.length||0)+(a.comments?.length||0)));
+    renderPosts("searchResults",posts.slice(0,30));
+  }
+}
+$("searchInput").oninput=()=>runSearch(lastSearchMode);
+$("peopleSearchBtn").onclick=()=>runSearch("people");
+$("postSearchBtn").onclick=()=>runSearch("posts");
+$("trendSearchBtn").onclick=()=>runSearch("trending");
+$("loadMorePosts").onclick=()=>{postsPageSize+=20;renderPosts("discoverFeed",allPosts.slice(0,postsPageSize))};
+
+/* ---------- Friends ---------- */
+async function sendFriendRequest(uid){
+  if(!requireAccount("Sign in to add friends."))return;
+  try{await setDoc(doc(db,"users",uid,"requests",me.uid),{uid:me.uid,displayName:myProfile.displayName,username:myProfile.username,photoURL:myProfile.photoURL||"",avatarDesign:myProfile.avatarDesign||null,selectedFrame:myProfile.selectedFrame||"",createdAt:serverTimestamp()});alert("Friend request sent!")}catch(e){alert(friendlyError(e))}
+}
+async function acceptFriend(uid){
+  const req=await getDoc(doc(db,"users",me.uid,"requests",uid));if(!req.exists())return;
+  await setDoc(doc(db,"users",me.uid,"friends",uid),{...req.data(),uid});
+  await setDoc(doc(db,"users",uid,"friends",me.uid),{uid:me.uid,displayName:myProfile.displayName,username:myProfile.username,photoURL:myProfile.photoURL||"",avatarDesign:myProfile.avatarDesign||null,selectedFrame:myProfile.selectedFrame||""});
+  await deleteDoc(doc(db,"users",me.uid,"requests",uid));
+}
+
+/* ---------- Achievements ---------- */
+const ACHIEVEMENTS=[{id:"first_post",name:"First Post",desc:"Publish your first post.",reward:25},{id:"first_story",name:"Story Starter",desc:"Share your first story.",reward:25},{id:"first_friend",name:"Community Builder",desc:"Add your first friend.",reward:25},{id:"five_likes",name:"Getting Noticed",desc:"Receive 5 likes across your posts.",reward:50}];
+async function loadAchievements(){
+  if(isGuest())return;
+  const [posts,friends,stories]=await Promise.all([getDocs(query(collection(db,"posts"),where("authorId","==",me.uid),limit(100))),getDocs(collection(db,"users",me.uid,"friends")),getDocs(query(collection(db,"stories"),where("uid","==",me.uid),limit(100)))]);
+  const postDocs=posts.docs.map(d=>d.data()),totalLikes=postDocs.reduce((n,p)=>n+(p.likes?.length||0),0);
+  const progress={first_post:postDocs.length>0,first_story:stories.size>0,first_friend:friends.size>0,five_likes:totalLikes>=5};
+  const claimed=myProfile.claimedAchievements||[];
+  $("achievementList").innerHTML=ACHIEVEMENTS.map(a=>{const done=!!progress[a.id],got=claimed.includes(a.id);return `<div class="list-item between"><div><b>${a.name}</b><div class="small">${a.desc} · ${I("gem")} ${a.reward} Crystals</div></div><button data-achievement="${a.id}" ${!done||got?"disabled":""}>${got?I("check")+" Claimed":done?"Claim reward":"Not completed"}</button></div>`}).join("");
+  $("achievementList").querySelectorAll("[data-achievement]").forEach(b=>b.onclick=()=>claimAchievement(b.dataset.achievement,progress));
+}
+async function claimAchievement(id,progress){
+  const a=ACHIEVEMENTS.find(x=>x.id===id);if(!a||!progress[id]||(myProfile.claimedAchievements||[]).includes(id))return;
+  await saveProfileField({claimedAchievements:[...(myProfile.claimedAchievements||[]),id],crystals:(Number(myProfile.crystals)||0)+a.reward});
+  say("achievementMessage",a.name+" reward claimed!","success");loadAchievements();
+}
+
+/* ---------- Shop, Crystals, OnPlus ---------- */
+const PROFILE_THEMES={default:"#3985ff",violet:"#b46cff",ocean:"#00b8d4",sunset:"#ff875b",forest:"#48c78e"};
+const profileColor=p=>isPlusP(p)&&PROFILE_THEMES[p?.profileTheme]?PROFILE_THEMES[p.profileTheme]:PROFILE_THEMES.default;
+function applyProfileTheme(){$("ownProfile").style.setProperty("--profile-bg",profileColor(myProfile))}
+async function saveProfileField(fields){myProfile={...myProfile,...fields};await setDoc(doc(db,"users",me.uid),fields,{merge:true});applyProfileTheme();refreshMe();renderShop()}
+function renderShop(){
+  if(!myProfile||isGuest())return;
+  $("crystalBalance").textContent=Math.max(0,Number(myProfile.crystals)||0);
+  const owned=myProfile.purchasedFrames||[];
+  $("shopItems").innerHTML=FRAME_CATALOG.map(f=>{
+    const own=owned.includes(f.id)||(f.plusOnly&&isPlus()),eq=myProfile.selectedFrame===f.id,locked=f.plusOnly&&!isPlus();
+    const label=eq?"Equipped":own?"Equip":locked?"OnPlus only":"Buy";
+    return `<div class="shop-item ${f.plusOnly?"plus-item":""}">${avatarHTML({...myProfile,_frame:f},"md")}<b>${f.name}</b><p class="small">${f.plusOnly?I("star","fill")+" OnPlus exclusive":I("gem")+" "+f.price+" Crystals"}${f.anim?" · Animated":""}</p><button data-frame-buy="${f.id}" ${eq||locked?"disabled":""}>${locked?I("lock"):""}${label}</button></div>`;
+  }).join("");
+  $("shopItems").querySelectorAll("[data-frame-buy]").forEach(b=>b.onclick=()=>buyOrEquipFrame(b.dataset.frameBuy));
+  $("unequipFrame").classList.toggle("hidden",!myProfile.selectedFrame);
+  $("plusStatus").innerHTML=isPlus()?`<p class="success">${I("star","fill")} OnPlus active${myProfile.plusUntil?" until "+new Date(myProfile.plusUntil).toLocaleDateString():""}</p><p>Shards: <b>Unlimited</b></p>`:`<p>Free member · Shards: 0</p>`;
+  $("startPlusTrial").disabled=isPlus()||myProfile.plusTrialUsed===true;
+  $("startPlusTrial").textContent=myProfile.plusTrialUsed?"Trial already used":isPlus()?"OnPlus active":"Start 7-day free trial";
+  $("profileThemeChoices").innerHTML=Object.entries(PROFILE_THEMES).map(([t,c])=>`<button class="secondary" data-profile-theme="${t}" ${!isPlus()?"disabled":""}><span style="width:12px;height:12px;border-radius:50%;background:${c};display:inline-block"></span>${t[0].toUpperCase()+t.slice(1)}${(myProfile.profileTheme||"default")===t&&isPlus()?" "+I("check"):""}</button>`).join("");
+  $("profileThemeChoices").querySelectorAll("[data-profile-theme]").forEach(b=>b.onclick=()=>saveProfileField({profileTheme:b.dataset.profileTheme}));
+}
+$("claimCrystals").onclick=async()=>{
+  const today=new Date().toISOString().slice(0,10);
+  if(myProfile.lastCrystalClaim===today)return say("crystalMessage","You already claimed today's reward. Come back tomorrow.");
+  await saveProfileField({crystals:(Number(myProfile.crystals)||0)+25,lastCrystalClaim:today});say("crystalMessage","25 Crystals added to your balance!","success");
+};
+$("unequipFrame").onclick=()=>saveProfileField({selectedFrame:"",selectedFrameColor:""});
+async function buyOrEquipFrame(id){
+  const f=FRAME_CATALOG.find(x=>x.id===id);if(!f)return;const owned=myProfile.purchasedFrames||[];
+  if(f.plusOnly){if(!isPlus())return say("crystalMessage","This frame is for OnPlus members.","error");await saveProfileField({selectedFrame:id});return say("crystalMessage",f.name+" equipped!","success")}
+  if(owned.includes(id)){await saveProfileField({selectedFrame:id});return say("crystalMessage",f.name+" equipped!","success")}
+  const balance=Number(myProfile.crystals)||0;
+  if(balance<f.price)return say("crystalMessage","Not enough Crystals yet. Claim the daily reward to earn more.","error");
+  await saveProfileField({crystals:balance-f.price,purchasedFrames:[...owned,id],selectedFrame:id});say("crystalMessage",f.name+" purchased and equipped!","success");
+}
+$("startPlusTrial").onclick=async()=>{
+  if(isPlus()||myProfile.plusTrialUsed)return;const now=Date.now();
+  await saveProfileField({plusTrialUsed:true,plusTrialStartedAt:now,plusUntil:now+7*24*60*60*1000});say("plusMessage","Your 7-day OnPlus trial is active!","success");
+};
+async function ensureStarterCrystals(){if(myProfile.crystals===undefined)await saveProfileField({crystals:100,purchasedFrames:[],selectedFrame:"",plusTrialUsed:false});else renderShop()}
+
+/* ---------- Stories ---------- */
+async function loadStories(){
+  try{
+    const s=await getDocs(query(collection(db,"stories"),orderBy("createdAt","desc"),limit(60)));
+    const arr=s.docs.map(d=>({id:d.id,...d.data()})).filter(x=>Number(x.expiresAt)>Date.now());
+    const who=x=>({displayName:x.name,photoURL:x.photoURL,avatarDesign:x.avatarDesign,selectedFrame:x.selectedFrame});
+    $("storiesList").innerHTML=arr.map(x=>`<div class="card"><div class="row">${avatarHTML(who(x),"",x.uid)}<div><b class="name-link" ${plink(x.uid)}>${safe(x.name||"Member")}</b> <span class="small">@${safe(x.username||"")} · ${timeAgo(x.createdAt)}</span></div></div><p style="overflow-wrap:anywhere">${safe(x.text)}</p></div>`).join("")||"<p class='muted'>No active stories yet.</p>";
+    $("storyStrip").innerHTML=arr.slice(0,20).map(x=>`<div class="story-bubble" data-story-id="${x.id}" role="button" tabindex="0"><span class="story-ring">${avatarHTML(who(x),"md")}</span><span>${safe(x.username||x.name||"Member")}</span></div>`).join("")||"<span class='small'>Be the first to share a story.</span>";
+    $("storyStrip").querySelectorAll("[data-story-id]").forEach(b=>b.onclick=()=>{const x=arr.find(z=>z.id===b.dataset.storyId);if(x)showModal(`<div class="row">${avatarHTML(who(x),"md",x.uid)}<div><b class="name-link" ${plink(x.uid)}>${safe(x.name||"Member")}</b><div class="small">@${safe(x.username||"")} · ${timeAgo(x.createdAt)}</div></div></div><p style="font-size:18px;line-height:1.5;overflow-wrap:anywhere">${safe(x.text)}</p>`)});
+  }catch(e){console.warn(e)}
+}
+$("publishStory").onclick=async()=>{
+  if(!requireAccount("Sign in to share a story."))return;
+  const text=$("storyText").value.trim();if(!text)return say("storyMessage","Write something first.");
+  try{
+    await addDoc(collection(db,"stories"),{uid:me.uid,name:myProfile.displayName,username:myProfile.username,photoURL:myProfile.photoURL||"",avatarDesign:myProfile.avatarDesign||null,selectedFrame:myProfile.selectedFrame||"",text,createdAt:serverTimestamp(),expiresAt:Date.now()+86400000});
+    $("storyText").value="";say("storyMessage","Story shared for 24 hours!","success");loadStories();
+  }catch(e){say("storyMessage",friendlyError(e),"error")}
+};
+
+/* ---------- Groups ---------- */
+async function loadGroups(){
+  if(isGuest())return;
+  try{
+    const s=await getDocs(query(collection(db,"groups"),where("members","array-contains",me.uid),limit(50)));
+    $("groupsList").innerHTML=s.docs.map(d=>`<div class="list-item between"><b>${safe(d.data().name||"Group")}</b><button data-open-group="${d.id}">Open</button></div>`).join("")||"<p class='muted'>No groups yet.</p>";
+    $("groupsList").querySelectorAll("[data-open-group]").forEach(b=>b.onclick=()=>openGroup(b.dataset.openGroup));
+  }catch(e){console.warn(e)}
+}
+$("createGroup").onclick=async()=>{
+  try{
+    const name=$("groupName").value.trim(),names=$("groupMembers").value.split(",").map(x=>x.trim().toLowerCase()).filter(Boolean);
+    if(!name||!names.length)return say("groupMessage","Add a group name and at least one friend's username.");
+    const members=[me.uid];
+    for(const username of names){
+      const q=await getDocs(query(collection(db,"users"),where("username","==",username),limit(1)));
+      if(q.empty)return say("groupMessage","Couldn't find @"+username,"error");
+      const uid=q.docs[0].id;
+      if(!(await getDoc(doc(db,"users",me.uid,"friends",uid))).exists())return say("groupMessage","@"+username+" must be your friend first.","error");
+      if(!members.includes(uid))members.push(uid);
+    }
+    const ref=await addDoc(collection(db,"groups"),{name,members,createdBy:me.uid,createdAt:serverTimestamp()});
+    $("groupName").value="";$("groupMembers").value="";say("groupMessage","Group created!","success");await loadGroups();openGroup(ref.id);
+  }catch(e){say("groupMessage",friendlyError(e),"error")}
+};
+async function openGroup(id){
+  const g=await getDoc(doc(db,"groups",id));if(!g.exists()||!g.data().members?.includes(me.uid))return;
+  activeGroup=id;$("groupChatPanel").classList.remove("hidden");$("groupChatTitle").textContent=g.data().name||"Group chat";
+  if(groupUnsub)groupUnsub();
+  groupUnsub=onSnapshot(query(collection(db,"groups",id,"messages"),orderBy("createdAt","asc"),limit(100)),s=>{
+    $("groupMessages").innerHTML=s.docs.map(d=>{const m=d.data();return `<div class="comment row top">${avatarHTML({displayName:m.name,photoURL:m.photo,avatarDesign:m.avatar,selectedFrame:m.frame},"sm",m.uid)}<div style="min-width:0"><b class="name-link" ${plink(m.uid)}>${safe(m.name||"Member")}</b><div style="overflow-wrap:anywhere">${safe(m.text)}</div></div></div>`}).join("");
+    $("groupMessages").scrollTop=$("groupMessages").scrollHeight;
+  });
+}
+$("sendGroupMessage").onclick=async()=>{const text=$("groupMessageInput").value.trim();if(!text||!activeGroup)return;$("groupMessageInput").value="";await addDoc(collection(db,"groups",activeGroup,"messages"),{uid:me.uid,name:myProfile.displayName,text,createdAt:serverTimestamp(),...liteSnapshot()})};
+$("groupMessageInput").addEventListener("keydown",e=>{if(e.key==="Enter")$("sendGroupMessage").click()});
+
+/* ---------- Profile ---------- */
+let draftPhoto="",draftBanner="";
+function renderOwnProfile(){
+  if(!myProfile||isGuest())return;
+  const banner=safeMediaURL(myProfile.bannerURL);
+  $("ownProfile").innerHTML=`<div class="banner" style="${banner?`background-image:url('${cssURL(banner)}')`:""}"></div><div class="row profile-head">${avatarHTML(myProfile,"big")}<div><h2 style="margin:0">${safe(myProfile.displayName)}</h2><div class="muted">@${safe(myProfile.username)} · ${safe(roleOf())}</div><div class="row wrap" style="gap:6px;margin-top:4px">${rankBadge(myProfile)}<span class="pill">${I("gem")} ${Number(myProfile.crystals)||0} Crystals</span>${isPlus()?`<span class="pill" style="color:#e8b93a">${I("star","fill")} Unlimited Shards</span>`:""}</div></div></div><p>${safe(myProfile.bio||"")}</p>`;
+  $("editName").value=myProfile.displayName||"";$("editUsername").value=myProfile.username||"";$("editBio").value=myProfile.bio||"";
+  draftPhoto=myProfile.photoURL||"";draftBanner=myProfile.bannerURL||"";renderEditMedia();
+}
+function renderEditMedia(){
+  $("editPhotoPreview").innerHTML=avatarHTML({displayName:myProfile.displayName,photoURL:draftPhoto},"md");
+  const b=safeMediaURL(draftBanner);$("editBannerPreview").style.backgroundImage=b?`url('${cssURL(b)}')`:"";
+}
+$("photoFile").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{say("profileMessage","Preparing photo…");draftPhoto=await compressImage(f,{max:256,budget:35000,crop:1});renderEditMedia();say("profileMessage","Photo ready. Tap Save profile to keep it.")}catch(err){say("profileMessage",err.message,"error")}};
+$("bannerFile").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{say("profileMessage","Preparing banner…");draftBanner=await compressImage(f,{max:1200,maxH:400,budget:160000,crop:3});renderEditMedia();say("profileMessage","Banner ready. Tap Save profile to keep it.")}catch(err){say("profileMessage",err.message,"error")}};
+$("useAccountPhoto").onclick=()=>{draftPhoto=safeLinkURL(me?.photoURL)||"";renderEditMedia();say("profileMessage",draftPhoto?"Using your account photo. Tap Save profile to keep it.":"Your account has no photo, so your initial will be shown.")};
+$("removeBanner").onclick=()=>{draftBanner="";renderEditMedia()};
+$("saveProfile").onclick=async()=>{
+  if(!requireAccount())return;
+  try{
+    const displayName=$("editName").value.trim(),username=$("editUsername").value.trim().toLowerCase(),bio=$("editBio").value.trim();
+    if(!displayName||!/^[a-z0-9_]{3,20}$/.test(username))return say("profileMessage","Enter a display name and a username of 3–20 letters, numbers, or underscores.","error");
+    const q=await getDocs(query(collection(db,"users"),where("username","==",username),limit(2)));
+    if(q.docs.some(d=>d.id!==me.uid))return say("profileMessage","Username is already taken.","error");
+    const photoURL=safeMediaURL(draftPhoto)||"",bannerURL=safeMediaURL(draftBanner)||"";
+    myProfile={...myProfile,displayName,username,bio,photoURL,bannerURL};
+    await setDoc(doc(db,"users",me.uid),{displayName,username,bio,photoURL,bannerURL},{merge:true});
+    refreshMe();say("profileMessage","Profile saved!","success");
+  }catch(e){say("profileMessage",friendlyError(e),"error")}
+};
+
+async function openPublicProfile(uid){
+  let s;try{s=await getDoc(doc(db,"users",uid))}catch(e){return alert(friendlyError(e))}
+  if(!s.exists())return alert("Profile not found.");
+  const p=s.data(),guest=isGuest();
+  const count=async q=>{try{return (await getDocs(q)).size}catch{return 0}};
+  const [following,followerCount,followingCount,postCount]=await Promise.all([guest?false:isFollowing(uid),count(collection(db,"users",uid,"followers")),count(collection(db,"users",uid,"following")),count(query(collection(db,"posts"),where("authorId","==",uid),limit(100)))]);
+  const banner=safeMediaURL(p.bannerURL),f=frameFor(p);
+  $("publicProfile").style.setProperty("--profile-bg",profileColor(p));
+  $("publicProfile").innerHTML=`<div class="banner" style="${banner?`background-image:url('${cssURL(banner)}');`:""}${f?`border-bottom:4px solid ${safe(f.bg.startsWith("#")?f.bg:"#3985ff")}`:""}"></div>
+  <div class="row profile-head">${avatarHTML(p,"big")}<div><div class="post-meta"><h1 style="margin:0">${safe(p.displayName||"MultyZaul user")}</h1>${rankBadge(p)}</div><div class="muted">@${safe(p.username||"")}</div><div class="small">${p.settings?.showOnlineStatus!==false?'<span class="online-dot"></span>Online status enabled':""}</div></div></div>
+  <p>${safe(p.bio||"")}</p>
+  <div class="stat-grid"><div class="stat"><b>${postCount}</b><span>Posts</span></div><div class="stat"><b>${followerCount}</b><span>Followers</span></div><div class="stat"><b>${followingCount}</b><span>Following</span></div><div class="stat"><b>${Number(p.xp||0)}</b><span>XP</span></div></div>
+  <div class="row wrap">
+    <button id="followBtn">${following?I("check")+" Following":I("plus")+" Follow"}</button>
+    <button id="publicAddFriend" class="secondary">${I("users")} Add friend</button>
+    <button id="blockBtn" class="secondary">Block</button>
+    <button id="reportUserBtn" class="secondary">${I("flag")} Report</button>
+  </div><h2 style="margin-top:16px">Posts</h2><div id="publicUserPosts"></div>`;
+  $("followBtn").onclick=async()=>{if(!requireAccount("Sign in to follow people."))return;await toggleFollow(uid);openPublicProfile(uid)};
+  $("publicAddFriend").onclick=()=>sendFriendRequest(uid);
+  $("blockBtn").onclick=()=>{if(requireAccount("Sign in to block people."))blockUser(uid)};
+  $("reportUserBtn").onclick=()=>reportContent("user",uid);
+  showPage("public-profile");
+  try{
+    const userPosts=(await getDocs(query(collection(db,"posts"),where("authorId","==",uid),limit(30)))).docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+    renderPosts("publicUserPosts",userPosts);
+  }catch(e){$("publicUserPosts").innerHTML=`<p class="muted">${safe(friendlyError(e))}</p>`}
+}
+
+/* ---------- Shorts ---------- */
+$("uploadShort").onclick=async()=>{
+  if(!requireAccount("Sign in to publish Shorts."))return;
+  const videoURL=safeLinkURL($("shortVideoURL").value.trim());
+  if(!videoURL)return say("shortMessage","Paste a valid video link starting with https://.","error");
+  try{await addDoc(collection(db,"shorts"),{uid:me.uid,username:myProfile.username,name:myProfile.displayName,videoURL,createdAt:serverTimestamp()});$("shortVideoURL").value="";say("shortMessage","Short published!","success")}catch(e){say("shortMessage",friendlyError(e),"error")}
+};
+function renderShort(x){
+  const url=safeLinkURL(x.videoURL),embed=youtubeEmbedURL(url);if(!url)return "";
+  const media=embed?`<iframe src="${safe(embed)}" title="MultyZaul Short" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>`:`<video src="${safe(url)}" controls playsinline preload="metadata"></video>`;
+  return `<div class="short">${media}<b class="name-link" ${plink(x.uid)}>${safe(x.name||x.username||"MultyZaul user")}</b><div class="small">@${safe(x.username||"")}</div></div>`;
+}
+
+/* ---------- Direct messages ---------- */
+async function openChat(){
+  const username=$("messageUser").value.trim().toLowerCase();if(!username)return say("messageInfo","Enter a friend's username.");
+  const s=await getDocs(query(collection(db,"users"),where("username","==",username),limit(1)));if(s.empty)return say("messageInfo","User not found.");
+  const friend=s.docs[0];
+  if(!(await getDoc(doc(db,"users",me.uid,"friends",friend.id))).exists())return say("messageInfo","You can only message people on your friends list.");
+  say("messageInfo","");currentChat=[me.uid,friend.id].sort().join("_");
+  $("chatTitle").innerHTML=`Chat with <span class="name-link" ${plink(friend.id)}>${safe(friend.data().displayName||username)}</span>`;
+  $("chatArea").classList.remove("hidden");if(chatUnsub)chatUnsub();
+  chatUnsub=onSnapshot(query(collection(db,"chats",currentChat,"messages"),orderBy("createdAt","asc"),limit(100)),snap=>{
+    $("chatMessages").innerHTML=snap.docs.map(d=>{const m=d.data();return `<div class="comment"><b ${m.uid===me.uid?"":`class="name-link" ${plink(m.uid)}`}>${m.uid===me.uid?"You":safe(m.name||"Friend")}</b><div style="overflow-wrap:anywhere">${safe(m.text)}</div></div>`}).join("");
+    $("chatMessages").scrollTop=$("chatMessages").scrollHeight;
+  });
+}
+$("openChat").onclick=openChat;
+$("sendMessage").onclick=async()=>{const text=$("messageText").value.trim();if(!text||!currentChat)return;$("messageText").value="";await addDoc(collection(db,"chats",currentChat,"messages"),{uid:me.uid,name:myProfile.displayName,text,createdAt:serverTimestamp()})};
+$("messageText").addEventListener("keydown",e=>{if(e.key==="Enter")$("sendMessage").click()});
+
+$("saveSettings").onclick=async()=>{
+  if(!requireAccount())return;
+  const settings={allowFriendRequests:$("allowFriendRequests").checked,showOnlineStatus:$("showOnlineStatus").checked};
+  await setDoc(doc(db,"users",me.uid),{settings},{merge:true});myProfile={...myProfile,settings};say("settingsMessage","Settings saved.","success");
+};
+renderThemeChoices();
+
+/* ---------- Installable app ---------- */
+let installEvent=null;
+const isStandalone=()=>window.matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+function showInstall(on){["installBtn","startInstall"].forEach(id=>$(id).classList.toggle("hidden",!on))}
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEvent=e;if(!isStandalone())showInstall(true)});
+window.addEventListener("appinstalled",()=>{installEvent=null;showInstall(false)});
+if(isIOS&&!isStandalone())showInstall(true);
+async function installApp(){
+  if(installEvent){installEvent.prompt();const r=await installEvent.userChoice.catch(()=>null);if(r?.outcome==="accepted")showInstall(false);installEvent=null;return}
+  if(isIOS){showModal(`<h2>Install MultyZaul</h2><ol style="line-height:1.8;padding-left:20px"><li>Open this page in <b>Safari</b>.</li><li>Tap the <b>Share</b> button ${I("share")} at the bottom of the screen.</li><li>Scroll down and tap <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>.</li></ol>`);return}
+  showModal(`<h2>Install MultyZaul</h2><p>Open your browser menu and choose <b>Install app</b> or <b>Add to Home screen</b>.</p>`);
+}
+$("installBtn").onclick=installApp;$("startInstall").onclick=installApp;
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(e=>console.warn("Service worker failed",e)));
+</script>
+</body>
+</html>
